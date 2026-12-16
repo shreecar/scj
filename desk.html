@@ -163,7 +163,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.2}
 /* ============ CONFIG ============ */
 const CONFIG = {
   pin: '1234',                 // light lock for this phone; the Sheet itself is guarded by sharedKey
-  scriptUrl: 'https://script.google.com/macros/s/AKfycbxYeR4Ri9VaO_Mp-EFYgkk07FTbx_LYAsLZP0SN_ItNcrqNpvZuMzBYOUyexq6w0O5nOQ/exec',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbx2ZG2HyARwKha8RlFlBx9aY4nWUJ6Sff1AHclB7-xCw4NsH6VmwQjU0wLmS68AOGUZ/exec',
   sharedKey: 'shree',
   serviceMonths: 6,            // default gap between general services (owner can change in the app)
   biz: 'Shree Car Jewel'
@@ -223,7 +223,9 @@ const save = () => store.set(KEY, DB);
 function push(job){
   save();
   if (!LIVE) return;
-  try{ fetch(CONFIG.scriptUrl + '?' + new URLSearchParams({ key: CONFIG.sharedKey, action: 'upsert', job: JSON.stringify(Object.assign({}, job, { work: job.work.join(', ') })) }).toString()); }catch(e){ toast('Saved on phone. Will sync when online.'); }
+  try{ fetch(CONFIG.scriptUrl + '?' + new URLSearchParams({ key: CONFIG.sharedKey, action: 'upsert', job: JSON.stringify(Object.assign({}, job, { work: job.work.join(', ') })) }).toString())
+    .then(r => r.json()).then(j => { if (!j.ok) toast('Sheet said: ' + (j.error || 'not saved')); else { $('sync').classList.add('live'); $('sync').querySelector('span').textContent = 'Saved'; } })
+    .catch(() => toast('Saved on phone. Could not reach the Sheet.')); }catch(e){ toast('Saved on phone. Will sync when online.'); }
 }
 async function pull(){
   if (!LIVE) return;
