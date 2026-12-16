@@ -567,7 +567,11 @@ function ping(event, extra = {}){
   const body = JSON.stringify(Object.assign({ key: CONFIG.sharedKey, event, lead_id: S.code, name: S.name, mobile: S.phone,
     vertical: S.v === 'work' ? 'Workshop' : S.v === 'acc' ? 'Accessories' : '', car: [S.brand, S.model].filter(Boolean).join(' '),
     items: S.items.join(', '), when: S.when, pickup: S.pickup, note: S.note, source: S.src, referred_by: S.ref }, extra));
-  try{ fetch(CONFIG.scriptUrl + '?' + new URLSearchParams(JSON.parse(body)).toString(), { mode: 'no-cors', keepalive: true }); }catch(e){}
+  const DBG = P.get('debug');
+  const show = t => { if (!DBG) return; let d = $('dbg'); if (!d){ d = document.createElement('div'); d.id = 'dbg'; d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#FFF8D6;color:#222;font:12px/1.4 monospace;padding:8px 10px;border-radius:10px;max-height:40vh;overflow:auto;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent += t + '\n'; };
+  fetch(CONFIG.scriptUrl + '?' + new URLSearchParams(JSON.parse(body)).toString(), { keepalive: true })
+    .then(r => r.text()).then(t => show(event + ' → ' + t.slice(0, 200)))
+    .catch(e => show(event + ' → FAILED: ' + e.message));
 }
 
 /* ============ START · opening shutter ============ */

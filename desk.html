@@ -223,7 +223,7 @@ const save = () => store.set(KEY, DB);
 function push(job){
   save();
   if (!LIVE) return;
-  try{ fetch(CONFIG.scriptUrl + '?' + new URLSearchParams({ key: CONFIG.sharedKey, action: 'upsert', job: JSON.stringify(Object.assign({}, job, { work: job.work.join(', ') })) }).toString(), { mode: 'no-cors' }); }catch(e){ toast('Saved on phone. Will sync when online.'); }
+  try{ fetch(CONFIG.scriptUrl + '?' + new URLSearchParams({ key: CONFIG.sharedKey, action: 'upsert', job: JSON.stringify(Object.assign({}, job, { work: job.work.join(', ') })) }).toString()); }catch(e){ toast('Saved on phone. Will sync when online.'); }
 }
 async function pull(){
   if (!LIVE) return;
