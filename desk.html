@@ -163,8 +163,8 @@ h2{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.2}
 /* ============ CONFIG ============ */
 const CONFIG = {
   pin: '1234',                 // light lock for this phone; the Sheet itself is guarded by sharedKey
-  scriptUrl: '',               // Workshop Desk Apps Script web app URL. Empty = demo, saved on this phone only
-  sharedKey: '',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbxYeR4Ri9VaO_Mp-EFYgkk07FTbx_LYAsLZP0SN_ItNcrqNpvZuMzBYOUyexq6w0O5nOQ/exec',
+  sharedKey: 'shree',
   serviceMonths: 6,            // default gap between general services (owner can change in the app)
   biz: 'Shree Car Jewel'
 };
@@ -223,8 +223,7 @@ const save = () => store.set(KEY, DB);
 function push(job){
   save();
   if (!LIVE) return;
-  try{ fetch(CONFIG.scriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ key: CONFIG.sharedKey, action: 'upsert', job: Object.assign({}, job, { work: job.work.join(', ') }) }) }); }catch(e){ toast('Saved on phone. Will sync when online.'); }
+  try{ fetch(CONFIG.scriptUrl + '?' + new URLSearchParams({ key: CONFIG.sharedKey, action: 'upsert', job: JSON.stringify(Object.assign({}, job, { work: job.work.join(', ') })) }).toString(), { mode: 'no-cors' }); }catch(e){ toast('Saved on phone. Will sync when online.'); }
 }
 async function pull(){
   if (!LIVE) return;
