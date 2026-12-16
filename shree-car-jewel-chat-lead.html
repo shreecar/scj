@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shree Car Jewel</title>
+<meta name="description" content="Car accessories shop at Mahavir Nagar, Kandivali and a full workshop, from servicing to denting and painting. 20 years of trust. Tell us what your car needs in 3 taps.">
+<meta property="og:title" content="Shree Car Jewel · 20 years of trust">
+<meta property="og:description" content="20 years of trust. Accessories, servicing, denting & painting. Tell us what your car needs in 3 taps.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://comedgelabs.github.io/SCJ/og-shree-car-jewel.jpg"><!-- change to where the image is hosted; must be a full https link -->
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081229">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium garage at night, confident and warm, 20 years of trust
+   IDEA: the page opens like a showroom shutter; the car itself is the guide
+   PICTURE: a ruby front-view car whose headlights, plate and suspension react to every tap
+   COLOUR and TYPE: graphite night, ruby body paint, chrome, a touch of jewel gold; Saira + Inter
+   LAYOUT: one phone column; stage car on top, choices below, a job card at the end */
+:root{color-scheme:dark;
+  --bg:#081229;--bg2:#0C1834;--card:#0F1E40;--card2:#14264F;--line:#223766;--ink:#F3F6FB;--ink2:#BAC6DD;--muted:#8697BA;
+  --ruby:#3D7BFF;--ruby2:#76A6FF;--rubyD:#1D4BC0;--gold:#D5DCE8;--gold2:#F1F4F9;--chrome:#C9D1DC;--wa:#25D366;
+  --disp:'Saira','Inter',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:16px/1.5 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(70% 38% at 50% 0%,rgba(61,123,255,.22),transparent 70%),radial-gradient(60% 30% at 50% 100%,rgba(213,220,232,.08),transparent 70%)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+
+/* header */
+.top{display:flex;align-items:center;gap:11px}
+.mark{width:42px;height:42px;border-radius:13px;background:#F1F4F9;border:1px solid #fff;color:#0E2457;display:grid;place-items:center;flex:none}
+.mark svg{width:28px;height:30px}
+.wm{display:block;width:150px;height:22px;color:#F3F6FB;margin-bottom:3px}
+.tg{font-size:12.5px;color:var(--muted)}
+.badge{margin-left:auto;font-size:12px;font-weight:600;color:var(--gold2);border:1px solid rgba(213,220,232,.35);background:rgba(213,220,232,.08);padding:6px 10px;border-radius:999px;white-space:nowrap}
+
+/* stage */
+.stage{position:relative;height:200px;margin:6px 0 4px}
+.stage .car{position:absolute;left:50%;bottom:4px;width:270px;transform:translateX(-50%)}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,rgba(201,209,220,.35),transparent)}
+.bubble{position:absolute;right:0;top:4px;z-index:3;max-width:200px;background:#F4F5F7;color:#111318;font-family:var(--disp);font-weight:600;font-size:14.5px;line-height:1.2;padding:8px 12px;border-radius:16px 16px 16px 4px;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+
+/* the car */
+.car{overflow:visible;display:block}
+.car *{transform-box:view-box}
+.car .fig{transform-origin:150px 172px;transition:transform .3s}
+.car .beams{opacity:.28;transition:opacity .3s}
+.car .hl{fill:#FFF6D8}
+.car .sweep{transform:translateX(-120px)}
+.car .spk{opacity:0}
+.m-idle .fig{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(1.6px)}}
+.m-flash .hl,.m-cheer .hl{animation:flash .9s steps(1) infinite}
+.m-flash .beams,.m-cheer .beams{animation:beam .9s steps(1) infinite}
+@keyframes flash{0%,40%,100%{fill:#FFF6D8}20%,60%{fill:#3A3F49}}
+@keyframes beam{0%,40%,100%{opacity:.95}20%,60%{opacity:0}}
+.m-bounce .fig{animation:bnc .55s cubic-bezier(.3,.6,.4,1) infinite}
+@keyframes bnc{0%,100%{transform:translateY(3px) scaleY(.97)}45%{transform:translateY(-9px)}}
+.m-shine .sweep{animation:sweep 1.6s ease-in-out infinite}
+.m-shine .spk,.m-cheer .spk{animation:tw 1.4s ease-in-out infinite}
+.spk:nth-of-type(2){animation-delay:.45s!important}.spk:nth-of-type(3){animation-delay:.9s!important}
+@keyframes sweep{0%{transform:translateX(-120px)}60%,100%{transform:translateX(320px)}}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.1)}}
+.m-fix .fig{animation:fix .35s ease-in-out infinite alternate}
+@keyframes fix{from{transform:rotate(-1.4deg) translateY(1px)}to{transform:rotate(1.4deg)}}
+.m-cheer .fig{animation:hop .7s cubic-bezier(.3,.6,.4,1) infinite}
+@keyframes hop{0%,100%{transform:none}45%{transform:translateY(-16px)}}
+
+/* type */
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(28px,7.4vw,36px);line-height:1.06;letter-spacing:-.005em;text-wrap:balance;text-align:center}
+.lead{color:var(--ink2);text-align:center;margin:10px auto 0;max-width:370px;font-size:15.5px}
+h2{font-family:var(--disp);font-weight:700;font-size:22px;line-height:1.15}
+.sub{font-size:14px;color:var(--muted);margin-top:3px}
+.kick{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--gold2);background:rgba(213,220,232,.1);border:1px solid rgba(213,220,232,.3);padding:5px 11px;border-radius:999px}
+.center{text-align:center}
+
+/* vertical choice */
+.verts{display:grid;gap:12px;margin-top:20px}
+.vert{position:relative;overflow:hidden;display:grid;grid-template-columns:58px 1fr 22px;align-items:center;gap:14px;text-align:left;padding:18px 16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(150deg,var(--card2),var(--card));transition:transform .15s,border-color .2s;animation:rise .5s both}
+.vert:nth-child(2){animation-delay:.08s}
+.vert:hover{border-color:#3A5288;transform:translateY(-2px)}
+.vert:active{transform:scale(.98)}
+.vert .ic{width:58px;height:58px;border-radius:17px;display:grid;place-items:center}
+.vert .ic svg{width:30px;height:30px}
+.vert.acc .ic{background:linear-gradient(145deg,#22365F,#15244A);color:var(--gold2)}
+.vert.wrk .ic{background:linear-gradient(145deg,#1D3D8C,#122859);color:var(--ruby2)}
+.vert b{font-family:var(--disp);font-size:21px;font-weight:700;display:block;line-height:1.1}
+.vert small{display:block;color:var(--ink2);font-size:13.5px;margin-top:3px;line-height:1.35}
+.vert .where{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;color:var(--muted)}
+.vert .where svg{width:13px;height:13px}
+.vert .arr{color:var(--muted);font-size:20px}
+.vert::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);transform:translateX(-100%);animation:glint 4.5s ease-in-out infinite 1.5s;pointer-events:none}
+.vert.wrk::after{animation-delay:2.4s}
+@keyframes glint{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.trust div{border:1px solid var(--line);border-radius:16px;padding:11px 6px;text-align:center;font-size:12px;color:var(--muted);line-height:1.3;background:rgba(255,255,255,.02)}
+.trust b{display:block;font-family:var(--disp);font-size:19px;color:var(--ink);font-weight:700}
+.trust div:first-child b{color:var(--gold2)}
+
+/* progress + options */
+.prog{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.back{font-size:14px;color:var(--ink2);padding:10px 4px;min-height:44px}
+.bar{flex:1;height:6px;background:#1A2C57;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rubyD),var(--ruby2));border-radius:9px;transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.prog small{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.q{font-family:var(--disp);font-weight:700;font-size:25px;line-height:1.15;text-align:center;text-wrap:balance}
+.qs{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:grid;justify-items:start;gap:8px;text-align:left;padding:13px 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px;line-height:1.25;transition:border-color .15s,background .15s,transform .15s;animation:rise .4s both;position:relative;min-height:44px}
+.opt .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#1A2C57;color:var(--chrome);transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+.opt .ic svg{width:21px;height:21px}
+.opt small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.opt .tick{position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:transparent;transition:all .2s}
+.opt:hover{border-color:#3A5288}
+.opt.on{border-color:var(--ruby);background:linear-gradient(160deg,#16306A,var(--card))}
+.opt.on .ic{background:var(--ruby);color:#fff;transform:rotate(-8deg) scale(1.08)}
+.opt.on .tick{background:var(--ruby);border-color:var(--ruby);color:#fff}
+.acc-mode .opt.on{border-color:var(--gold);background:linear-gradient(160deg,#1E2E52,var(--card))}
+.acc-mode .opt.on .ic,.acc-mode .opt.on .tick{background:var(--gold);border-color:var(--gold);color:#0B1633}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 15px;font-size:14.5px;font-weight:500;min-height:44px;transition:all .15s;animation:rise .4s both}
+.chip.on{border-color:var(--ruby);background:#16306A;color:#fff}
+.acc-mode .chip.on{border-color:var(--gold);background:#1E2E52}
+.sticky{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;margin-top:16px}
+
+/* buttons */
+.btn{display:flex;width:100%;justify-content:center;align-items:center;gap:9px;border-radius:16px;padding:16px 18px;min-height:54px;font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:.01em;text-decoration:none;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.go{background:linear-gradient(180deg,var(--ruby2),var(--ruby));color:#fff;box-shadow:0 10px 24px rgba(61,123,255,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.acc-mode .btn.go{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0B1633;box-shadow:0 10px 24px rgba(213,220,232,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.wa{background:var(--wa);color:#06371C;box-shadow:0 10px 24px rgba(37,211,102,.25)}
+.btn.soft{background:var(--card2);border:1px solid var(--line);color:var(--ink);font-size:15.5px}
+.btn.link{background:none;color:var(--ink2);font-family:var(--sans);font-weight:500;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn svg{width:20px;height:20px;flex:none}
+.stack{display:grid;gap:11px;margin-top:18px}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.025)}}
+
+/* cards + fields */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:16px}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:14px 0 7px}
+.lbl i{font-style:normal;font-weight:400;color:var(--muted)}
+.inp{width:100%;background:#0A1530;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:16px;outline:none;transition:border-color .2s}
+.inp:focus{border-color:var(--chrome)}
+.phone{display:flex;gap:8px}.phone .cc{flex:none;width:62px;display:grid;place-items:center;background:#0A1530;border:1.5px solid var(--line);border-radius:14px;font-weight:600;color:var(--ink2)}
+.err{color:var(--ruby2);font-size:13.5px;min-height:19px;margin-top:8px}
+.priv{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* job card */
+.job{position:relative;overflow:hidden;margin-top:16px;border-radius:22px;padding:18px;background:linear-gradient(160deg,#1A2C57 0%,#0E1B3C 100%);border:1px solid #2B4377;box-shadow:0 20px 40px rgba(0,0,0,.45);animation:jobin .7s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes jobin{from{transform:translateY(26px) rotate(-3deg) scale(.94);opacity:0}}
+.job::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(61,123,255,.45),transparent 70%)}
+.acc-mode .job::before{background:radial-gradient(circle,rgba(213,220,232,.35),transparent 70%)}
+.job>*{position:relative}.job .wmline{position:absolute;right:-10px;bottom:8px;width:220px;height:78px;color:rgba(255,255,255,.07)}
+.job .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.job .hd b{font-family:var(--disp);font-size:13px;letter-spacing:.06em;color:var(--ink2)}
+.plate{display:inline-block;margin:14px 0 4px;background:#F7F7F2;color:#111;border:2px solid #111;outline:2px solid #F7F7F2;border-radius:6px;padding:4px 14px;font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.08em;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job .car-l{font-size:14.5px;color:var(--ink2)}
+.job .perf{border-top:2px dashed #2B4377;margin:14px -18px}
+.job ul{list-style:none;display:grid;gap:8px}
+.job li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.job li i{flex:none;width:22px;height:22px;border-radius:7px;background:rgba(61,123,255,.18);color:var(--ruby2);display:grid;place-items:center;font-style:normal;font-size:12px;margin-top:1px}
+.acc-mode .job li i{background:rgba(213,220,232,.16);color:var(--gold2)}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.job .meta span{font-size:12.5px;background:rgba(255,255,255,.06);border:1px solid #2B4377;padding:5px 10px;border-radius:999px;color:var(--ink2)}
+.cross{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px dashed #3A5288;border-radius:18px;padding:14px;margin-top:14px;background:rgba(255,255,255,.02)}
+.cross .ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#1A2C57;color:var(--chrome)}
+.cross .ic svg{width:22px;height:22px}
+.cross b{font-family:var(--disp);font-size:16.5px;display:block}
+.cross small{color:var(--muted);font-size:13px}
+
+/* sheet (demo: what the owner receives) */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .in{width:100%;max-width:480px;background:var(--bg2);border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .3s cubic-bezier(.3,1.3,.5,1);max-height:92vh;overflow:auto}
+.sheet.open .in{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:#2B4377;margin:0 auto 14px}
+.wa-screen{background:#0B141A;border-radius:18px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+.wa-head{background:#1F2C34;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.wa-head .av{width:34px;height:34px;border-radius:50%;background:#0E2457;display:grid;place-items:center}
+.wa-head .av svg{width:20px;height:20px}
+.wa-head b{font-size:14.5px;display:block}.wa-head small{font-size:12px;color:#8696A0}
+.wa-body{padding:14px 12px 16px}
+.wa-msg{background:#005C4B;border-radius:12px 0 12px 12px;padding:9px 11px 20px;font-size:14px;line-height:1.45;white-space:pre-wrap;margin-left:30px;position:relative;color:#E9EDEF}
+.wa-msg time{position:absolute;right:9px;bottom:4px;font-size:11px;color:#9FC2B9}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:13.5px;color:var(--ink2);margin-top:12px}
+.foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;line-height:1.6}
+.foot a{color:var(--ink2);font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);z-index:70;background:#F4F5F7;color:#111;padding:11px 16px;border-radius:14px;font-size:14px;opacity:0;transition:all .3s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.screen{animation:fadeup .45s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+
+/* ===== OPENING: the showroom shutter ===== */
+#intro{position:fixed;inset:0;z-index:90;overflow:hidden;background:radial-gradient(55% 40% at 50% 46%,#16285A,#050B1C 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s,transform .7s}
+#intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#intro .floor{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.035) 79px 80px)}
+#intro .spot{position:absolute;left:50%;top:-10%;width:120%;height:80%;transform:translateX(-50%);background:radial-gradient(40% 60% at 50% 0%,rgba(255,240,210,.16),transparent 70%);opacity:0;animation:fadein 1s ease .9s forwards}
+#intro .icar{position:relative;width:min(84vw,400px);animation:approach 2.4s cubic-bezier(.2,.8,.3,1) 1.4s both}
+@keyframes approach{from{transform:scale(.78) translateY(-14px);filter:brightness(.55)}to{transform:none;filter:none}}
+#intro .car .hl{animation:ignite 1.1s steps(1) 1.5s both}
+#intro .car .beams{opacity:0;animation:beamOn 1.1s steps(1) 1.5s forwards}
+#intro .car .sweep{animation:sweep 1.8s ease-in-out 3.1s 1 both}
+#intro .car .spk{animation:tw 1.6s ease-in-out 3.3s 2}
+@keyframes ignite{0%{fill:#2B2F37}12%{fill:#FFF6D8}22%{fill:#2B2F37}34%,100%{fill:#FFF6D8}}
+@keyframes beamOn{0%{opacity:0}12%{opacity:.9}22%{opacity:0}34%,100%{opacity:.95}}
+#intro .ib{position:relative;text-align:center;margin-top:18px;padding:0 20px}
+#intro .gemL{width:46px;height:54px;color:#F1F4F9;margin:0 auto 6px;opacity:0;animation:gemIn .8s cubic-bezier(.3,1.6,.5,1) 2.6s forwards}
+@keyframes gemIn{from{opacity:0;transform:scale(.3) rotate(-40deg)}to{opacity:1;transform:none}}
+#intro .iname{display:block;width:min(82vw,380px);height:min(14vw,66px);margin:0 auto;color:#F3F6FB;opacity:0;animation:track 1.2s cubic-bezier(.2,.8,.3,1) 2.7s forwards}
+@keyframes track{from{opacity:0;transform:scale(1.25);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+#intro .isub{margin-top:10px;font-size:15px;color:var(--gold2);opacity:0;animation:fadein .8s ease 3.4s forwards}
+#intro .iwel{margin-top:6px;font-family:var(--disp);font-size:19px;font-weight:600;color:#fff;opacity:0;animation:fadein .8s ease 3.8s forwards}
+#intro .enter{margin-top:22px;display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;background:linear-gradient(180deg,var(--ruby2),var(--ruby));color:#fff;font-family:var(--disp);font-weight:700;font-size:17px;min-height:50px;opacity:0;animation:fadein .6s ease 4.2s forwards,pulse 2.2s ease-in-out 5s infinite;box-shadow:0 10px 30px rgba(61,123,255,.45)}
+@keyframes fadein{to{opacity:1}}
+#intro .shutter{position:absolute;inset:0;z-index:5;display:grid;place-items:center;
+  background:repeating-linear-gradient(180deg,#24396B 0 20px,#16274E 20px 22px,#33497E 22px 24px,#1C305D 24px 26px);
+  box-shadow:0 10px 30px rgba(0,0,0,.8);animation:roll 1.4s cubic-bezier(.65,0,.3,1) .6s forwards}
+#intro .shutter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(#41598F,#16274E);border-top:1px solid #5670A8}
+#intro .shutter .semb{width:110px;height:130px;color:rgba(255,255,255,.14);filter:drop-shadow(0 -1px 0 rgba(0,0,0,.45))}
+@keyframes roll{to{transform:translateY(-102%)}}
+#intro .skip{position:absolute;z-index:6;top:calc(12px + env(safe-area-inset-top));right:14px;color:rgba(255,255,255,.6);font-size:13.5px;padding:10px 12px;min-height:44px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><symbol id="sEmb" viewBox="20 21 324 398"><path fill="currentColor" fill-rule="evenodd" d="M50.5 109.0 47.0 111.5 43.5 117.5 34.0 140.5 25.0 177.0 22.0 204.0 22.0 230.5 23.0 249.5 30.0 286.5 35.5 302.0 44.5 319.5 46.5 321.0 49.0 320.0 49.5 310.5 53.0 308.5 61.0 321.5 70.0 332.0 85.5 341.5 95.5 342.5 106.5 337.0 110.5 332.5 114.5 324.5 118.5 311.5 119.0 283.0 116.0 268.5 111.5 258.5 97.5 238.0 80.5 217.0 67.0 196.5 62.0 184.5 54.5 157.0 53.5 131.5 55.0 113.0 53.0 109.5ZM170.0 23.0 161.0 25.5 153.0 25.5 129.5 33.0 114.0 40.0 110.0 44.0 110.5 48.0 120.0 55.0 125.5 57.5 134.5 56.5 138.0 60.5 139.0 65.5 138.5 84.0 141.0 93.5 140.5 120.0 137.5 120.5 127.0 105.0 116.0 96.0 108.5 93.0 100.0 93.5 93.5 97.5 89.0 102.0 84.5 109.5 82.0 122.0 81.0 136.5 83.5 147.5 91.5 164.5 122.0 203.5 137.5 230.5 144.0 254.5 145.0 266.5 147.0 273.0 146.0 284.0 147.0 300.0 144.5 323.5 141.0 335.0 140.0 346.5 133.5 362.5 125.5 375.0 117.5 383.5 110.0 387.0 108.0 389.5 108.0 392.5 119.0 401.0 139.0 410.5 170.0 417.5 187.5 417.5 214.5 414.0 238.0 405.5 247.0 399.5 246.5 397.0 242.5 395.5 229.5 395.0 221.5 392.5 203.0 390.0 200.0 388.0 199.5 383.5 205.0 368.0 209.0 362.5 212.5 362.5 229.5 372.5 237.0 374.0 245.5 373.5 253.5 371.0 260.5 364.5 263.5 348.5 264.0 332.0 263.0 309.5 264.0 301.5 263.5 274.0 262.0 266.5 265.5 263.0 287.0 263.5 291.5 267.0 289.0 277.0 290.0 306.0 288.5 325.5 290.0 341.5 288.5 350.0 290.5 361.0 294.0 361.5 299.5 356.0 316.0 330.5 330.0 299.0 339.5 261.5 342.5 234.5 342.5 217.0 340.0 184.5 331.0 149.5 323.5 131.0 320.5 128.5 311.0 126.5 299.5 115.5 293.0 112.0 283.5 108.5 270.5 106.0 258.0 106.0 245.0 108.5 229.5 115.5 220.0 123.5 212.0 135.0 208.0 147.0 208.0 157.5 210.0 168.0 215.5 179.0 229.0 194.0 253.0 205.5 276.5 206.5 286.0 205.0 299.0 200.0 311.5 189.5 316.0 189.0 317.5 191.0 316.0 201.5 310.0 218.5 306.0 222.5 292.5 228.0 282.0 230.0 254.5 230.0 233.0 225.0 211.5 214.0 197.5 203.0 187.5 189.5 180.5 176.0 176.5 152.0 180.5 131.0 192.5 111.5 198.0 105.5 209.5 96.5 226.0 87.5 256.0 81.5 276.0 82.5 290.0 86.0 295.0 85.5 295.5 83.0 288.5 73.5 269.5 55.5 250.0 42.0 227.0 31.5 207.5 25.5 195.5 23.0 188.0 24.0Z"/></symbol><symbol id="sWord" viewBox="21 19 1638 262"><path fill="currentColor" fill-rule="evenodd" d="M415.0 102.0 410.5 101.0 398.5 107.0 392.5 111.0 383.0 120.5 375.5 126.0 372.5 124.0 371.5 121.0 371.5 109.5 369.5 105.5 365.5 102.0 358.5 102.0 347.5 108.0 337.0 117.0 325.5 123.0 320.5 128.0 320.5 129.5 323.0 131.5 328.5 130.5 334.0 134.5 336.0 139.0 336.0 144.0 339.0 152.5 339.0 174.0 341.0 182.5 340.0 186.5 341.0 190.5 340.0 210.0 341.0 211.5 341.0 223.5 343.0 226.0 347.0 226.5 354.0 222.5 362.0 216.5 372.5 205.0 373.5 152.5 375.5 148.0 375.5 144.5 377.5 138.5 382.5 133.5 384.5 133.0 390.0 134.5 396.0 140.5 398.0 146.0 401.5 148.5 409.0 143.5 424.5 130.0 426.5 126.0 425.5 119.5 421.5 110.5ZM508.0 100.0 504.0 99.0 487.5 100.0 479.5 102.0 472.0 106.0 465.5 108.0 456.5 115.0 449.5 124.0 439.0 134.5 429.0 152.5 429.0 159.0 427.0 164.5 427.0 190.0 431.0 200.0 442.0 214.0 446.5 218.5 461.5 228.5 464.5 229.5 482.0 229.5 493.0 224.5 500.0 219.5 517.0 202.0 517.5 200.0 515.5 198.0 510.5 198.0 504.0 200.0 489.5 200.0 475.0 193.0 459.5 175.0 454.5 163.0 453.5 154.5 451.5 148.0 452.5 140.5 456.5 129.5 462.5 123.5 469.0 122.5 470.5 123.5 476.0 123.5 483.0 127.0 486.0 131.5 487.5 137.5 487.0 143.0 484.0 150.0 473.0 162.5 473.0 164.0 476.0 165.0 485.0 160.5 489.5 156.5 498.0 151.5 508.0 142.5 520.5 129.0 520.5 114.5 515.5 106.5ZM900.5 97.0 894.0 102.0 887.5 105.0 874.0 118.5 873.5 120.0 876.0 122.5 884.0 123.5 893.0 129.5 900.0 138.5 903.0 145.0 903.0 147.0 900.5 150.0 883.5 156.0 873.5 161.0 862.5 170.0 851.0 181.5 846.0 194.5 846.0 204.0 850.0 212.0 856.5 218.5 865.5 222.5 888.0 223.5 896.0 220.5 904.0 213.5 916.5 200.0 917.0 197.0 914.5 195.0 904.5 196.0 903.0 197.0 890.5 197.0 887.5 196.0 878.5 190.0 872.5 183.0 871.5 180.0 871.5 175.0 872.5 173.0 877.5 168.5 883.5 166.5 893.0 166.5 906.0 170.5 922.0 180.0 929.5 187.5 935.0 195.5 946.0 218.0 948.0 220.0 951.0 220.5 961.5 211.5 969.5 208.0 972.5 202.5 972.5 198.5 967.5 190.0 961.5 175.0 956.5 169.0 952.5 159.5 949.5 156.0 945.5 145.5 936.0 132.5 934.5 128.0 929.5 122.0 922.5 110.5 908.0 98.0 906.0 97.0ZM605.0 97.0 601.0 98.0 592.5 98.0 583.5 101.0 574.5 106.0 568.0 112.5 562.5 116.0 555.0 123.5 545.0 136.5 535.0 157.5 534.0 178.0 535.0 179.5 535.0 186.0 537.0 194.0 540.0 200.0 547.0 210.0 560.5 222.5 570.5 227.5 577.5 229.5 590.0 228.5 598.0 225.5 610.5 214.0 617.0 209.5 624.5 199.5 622.5 196.5 617.5 196.0 606.0 200.0 599.5 200.0 587.5 195.0 575.0 186.0 572.5 180.5 565.5 172.0 562.5 163.0 561.5 155.5 559.5 151.0 560.5 137.5 562.5 133.0 562.5 130.5 564.5 127.0 571.5 121.5 575.0 121.5 589.0 125.5 595.0 133.5 594.0 144.0 587.5 154.0 580.0 161.5 579.5 163.0 581.0 165.0 589.0 161.5 602.0 152.5 622.5 135.0 627.5 125.0 627.5 114.5 622.0 105.0 612.0 99.0 609.5 99.0ZM1059.0 99.0 1055.0 97.5 1051.5 98.0 1036.5 109.0 1030.0 116.5 1021.0 123.0 1018.5 120.5 1018.5 111.5 1014.5 100.5 1011.5 97.5 1006.5 96.5 1004.0 97.5 997.0 104.5 990.5 108.0 972.0 122.5 971.5 125.5 974.5 127.5 980.0 127.5 984.0 130.5 985.0 132.5 985.0 137.0 988.0 143.5 990.0 151.5 991.0 183.0 992.0 184.5 992.0 193.0 993.0 194.5 992.0 208.0 993.0 209.5 993.0 213.0 996.0 218.0 999.0 218.5 1013.0 209.5 1021.5 200.0 1020.5 151.5 1021.5 150.0 1021.5 145.5 1023.5 141.0 1023.5 137.5 1025.5 133.0 1029.0 129.5 1034.0 128.5 1038.5 131.5 1047.0 143.0 1049.0 143.0 1056.5 136.0 1062.0 132.5 1067.5 126.5 1070.5 117.0 1063.5 104.5ZM1302.5 117.0 1303.0 119.0 1306.0 122.0 1313.0 125.5 1317.5 129.5 1327.0 142.5 1332.0 157.0 1337.0 164.5 1347.0 190.5 1347.0 195.0 1352.0 203.5 1354.0 212.0 1359.0 220.0 1361.5 220.0 1364.5 217.0 1367.5 211.0 1370.5 199.5 1374.5 193.0 1376.5 184.5 1389.5 158.5 1394.0 152.5 1402.0 145.5 1406.0 145.5 1410.0 147.5 1414.0 151.5 1422.0 163.5 1435.0 187.5 1435.0 190.0 1441.0 200.5 1447.0 215.0 1451.0 219.0 1454.5 219.5 1458.5 216.0 1465.5 207.0 1467.5 203.0 1468.5 197.5 1480.5 178.0 1486.5 164.5 1494.5 153.5 1503.5 136.5 1506.5 133.0 1512.5 120.0 1512.5 111.5 1507.0 105.0 1487.0 96.5 1480.5 99.0 1466.0 111.5 1465.0 113.5 1465.5 119.5 1477.0 129.0 1482.0 135.5 1483.0 138.5 1483.0 145.0 1480.0 155.0 1471.0 171.0 1466.5 175.0 1463.5 173.0 1459.5 164.0 1457.5 156.5 1454.0 153.0 1446.5 142.0 1445.5 137.5 1441.5 129.5 1435.5 122.0 1434.0 118.0 1422.0 105.0 1418.0 103.0 1413.0 103.0 1407.0 108.5 1403.0 114.5 1396.0 130.0 1391.0 135.5 1383.0 153.0 1379.5 158.0 1375.5 161.0 1373.0 160.5 1370.5 158.0 1364.5 147.0 1364.5 144.5 1360.5 136.0 1358.5 128.5 1355.5 124.0 1351.5 114.5 1345.5 104.5 1339.0 98.0 1335.0 96.0 1331.5 96.0 1325.5 99.0 1310.0 111.0 1304.5 114.0ZM1580.0 93.0 1565.5 93.0 1561.5 94.0 1544.0 104.0 1527.0 121.5 1519.0 134.5 1519.0 138.5 1514.0 147.5 1514.0 171.0 1513.0 172.5 1513.0 176.0 1517.0 181.5 1517.0 183.0 1523.0 192.5 1524.0 196.0 1542.5 212.5 1554.5 218.5 1568.0 219.0 1575.0 217.5 1581.0 213.5 1602.5 190.5 1602.0 189.0 1599.0 187.0 1586.0 190.0 1577.5 190.0 1570.5 188.0 1560.5 183.0 1554.5 176.0 1550.5 168.5 1541.5 157.0 1539.5 151.0 1538.5 140.5 1537.5 139.0 1537.5 128.5 1542.0 120.5 1548.0 116.5 1552.0 116.5 1564.0 120.5 1567.0 123.5 1569.0 127.5 1568.0 139.0 1565.5 143.0 1557.5 150.0 1555.5 155.0 1558.0 157.5 1563.0 156.5 1582.5 141.5 1586.0 140.5 1591.0 133.5 1596.5 128.0 1600.0 117.0 1598.5 111.0 1598.5 105.5 1589.5 96.0 1586.0 94.0 1581.5 94.0ZM1274.0 93.0 1257.5 92.0 1251.0 95.0 1249.0 95.0 1236.0 102.5 1224.0 113.5 1216.5 122.5 1209.0 135.0 1203.0 152.5 1204.0 175.0 1208.0 190.0 1228.5 211.5 1242.5 219.5 1257.0 219.5 1266.5 215.5 1277.0 207.5 1283.5 201.0 1290.5 191.5 1290.0 189.0 1288.5 188.0 1282.0 190.0 1268.5 191.0 1257.5 187.0 1248.5 182.0 1244.0 178.0 1235.5 167.0 1232.5 161.0 1232.5 157.5 1228.5 150.0 1228.5 142.5 1226.5 138.0 1228.5 131.0 1228.5 126.5 1231.5 121.5 1237.5 117.0 1247.0 117.5 1254.0 120.5 1258.0 124.5 1260.0 131.5 1258.0 139.0 1245.0 156.0 1247.0 158.5 1258.5 153.0 1263.0 149.5 1270.5 142.0 1278.0 136.5 1288.5 125.0 1290.5 121.0 1290.5 108.5 1287.5 102.5 1282.0 97.0ZM811.0 42.0 799.5 42.0 794.0 44.0 782.5 44.0 759.5 53.0 741.5 65.0 724.0 83.5 719.0 90.5 717.0 98.0 710.0 112.5 710.0 117.0 707.0 126.5 707.0 144.0 712.0 164.5 712.0 169.0 717.0 177.0 719.0 183.5 730.0 199.0 742.5 210.5 756.0 219.0 763.5 222.5 779.0 223.5 780.5 224.5 797.0 222.5 816.0 210.5 830.0 197.0 830.0 195.0 827.5 193.0 810.5 195.0 809.0 194.0 803.5 194.0 788.0 189.0 785.0 189.0 776.5 184.0 769.5 182.0 762.5 176.5 755.5 169.0 749.5 159.0 745.5 147.0 745.5 143.5 740.5 131.0 740.5 124.5 738.0 114.0 739.0 106.0 738.5 100.5 741.5 87.5 749.0 75.5 753.5 71.0 761.5 65.5 764.5 64.5 777.0 64.5 790.0 68.5 804.0 78.5 807.0 77.5 819.0 67.5 828.0 58.5 829.0 55.0 823.0 48.0ZM144.5 47.5 125.0 42.0 118.5 42.0 114.0 44.0 103.5 43.0 99.0 45.0 91.5 46.0 70.5 55.0 60.5 61.0 57.0 64.5 48.5 70.0 36.0 83.5 32.0 91.5 28.0 104.5 28.0 119.0 29.0 121.0 39.5 131.5 51.5 138.5 56.0 138.5 60.5 140.5 70.0 142.5 78.5 146.5 87.0 147.5 92.5 150.5 99.0 151.5 109.0 156.5 119.5 165.5 123.0 170.5 126.0 177.5 126.0 187.0 125.0 190.5 120.0 199.0 110.0 206.0 102.0 208.0 90.5 208.0 79.5 205.0 73.0 200.0 57.0 180.5 53.5 182.0 31.5 197.0 27.0 201.5 23.0 208.0 23.0 210.5 27.0 218.0 40.0 227.5 51.5 231.5 78.0 232.5 87.5 229.5 91.0 229.5 109.0 222.5 125.0 213.5 140.0 200.5 152.5 187.0 160.5 176.0 162.5 172.0 165.5 154.5 162.5 146.5 158.5 140.5 153.0 135.0 146.0 130.0 139.0 127.0 132.5 126.0 127.0 123.0 118.0 120.0 113.5 120.0 88.5 112.0 80.5 108.0 69.5 100.5 66.5 96.0 65.5 92.0 65.5 83.5 68.5 74.5 73.0 67.5 77.5 64.5 84.0 63.5 88.5 61.5 99.0 62.5 105.0 64.5 110.0 68.0 114.0 73.0 123.5 80.5 127.5 80.5 151.0 65.5 153.5 62.5 153.5 58.0 152.5 56.0ZM1169.5 37.0 1158.5 42.0 1147.0 51.0 1135.5 57.0 1130.0 61.5 1129.0 64.0 1132.0 67.5 1136.5 66.5 1139.5 68.5 1142.0 72.5 1146.0 84.5 1146.0 98.0 1148.0 102.5 1148.0 110.0 1149.0 111.5 1148.0 114.5 1149.0 125.0 1148.0 127.5 1149.0 129.5 1149.0 142.0 1150.0 143.5 1150.0 156.0 1151.0 157.5 1150.0 166.0 1151.0 167.5 1151.0 187.0 1152.0 188.5 1152.0 200.0 1151.0 201.5 1152.0 208.0 1150.0 213.5 1148.0 227.0 1143.5 233.0 1143.0 236.5 1141.0 240.0 1130.0 252.5 1113.0 264.0 1098.5 267.0 1092.5 269.0 1090.0 271.0 1090.0 273.0 1093.5 276.5 1098.5 278.5 1107.0 279.5 1125.0 277.5 1145.0 270.5 1154.5 263.5 1159.0 261.5 1170.5 251.0 1178.5 241.0 1182.5 231.0 1183.5 205.5 1181.5 200.0 1181.5 167.5 1180.5 166.0 1180.5 154.5 1181.5 153.0 1181.5 149.5 1180.5 148.0 1179.5 133.0 1180.0 107.5 1178.5 101.0 1178.5 69.5 1177.5 68.0 1178.5 61.5 1176.5 55.0 1176.5 44.5 1175.5 41.0 1174.0 39.0ZM209.5 24.0 201.5 28.0 192.0 36.0 179.5 42.0 170.5 50.0 170.5 51.5 173.0 53.5 179.5 53.5 182.5 55.5 185.0 59.5 185.0 63.0 189.0 70.5 189.0 83.0 190.0 84.5 189.0 88.5 189.0 92.0 190.0 93.5 190.0 114.0 191.0 115.5 191.0 128.0 192.0 129.5 191.0 140.0 189.0 143.5 190.0 153.0 188.0 157.5 188.0 162.0 190.0 167.5 190.0 194.0 189.0 195.5 189.0 212.0 190.0 213.5 190.0 217.0 189.0 218.5 189.0 227.5 190.0 229.0 193.0 229.5 196.0 227.0 205.5 206.5 214.5 192.5 227.5 177.0 236.0 164.5 251.5 149.5 256.5 146.5 262.0 145.5 265.0 146.5 268.5 149.5 273.0 157.5 273.0 165.0 275.0 170.5 275.0 177.0 277.0 181.5 277.0 189.0 279.0 194.5 280.0 224.0 282.5 227.5 285.5 228.5 301.0 217.5 311.5 207.5 310.5 189.5 309.5 188.0 309.5 165.5 307.5 158.0 307.5 147.5 306.5 146.0 306.5 140.5 305.5 139.0 305.5 133.5 303.5 128.0 303.5 123.5 299.5 115.0 298.5 109.5 295.5 103.5 291.0 100.5 289.0 100.0 281.5 103.0 269.5 112.0 250.0 131.5 230.0 155.5 227.5 157.0 226.0 156.5 224.5 154.5 224.5 98.5 225.5 97.0 224.5 93.0 225.5 77.5 223.5 73.0 223.5 45.5 224.5 44.0 224.5 38.5 222.5 34.0 222.5 31.0 218.5 26.0 214.0 24.0ZM1628.5 21.0 1624.5 22.5 1609.5 34.0 1604.0 39.5 1599.5 42.0 1597.0 45.5 1600.5 48.5 1608.0 50.5 1611.0 53.5 1613.5 59.5 1613.0 67.0 1615.0 70.5 1616.0 92.0 1617.0 93.5 1617.0 100.0 1620.0 109.5 1620.0 118.0 1621.0 119.5 1621.0 141.0 1622.0 142.5 1623.0 161.0 1624.0 162.5 1624.0 170.0 1625.0 171.5 1624.0 191.0 1626.0 195.5 1626.0 208.5 1629.0 212.5 1632.0 212.5 1645.0 205.5 1648.0 202.5 1648.5 200.5 1655.5 194.0 1656.5 179.5 1653.5 172.0 1652.5 147.5 1650.5 143.0 1650.5 126.5 1649.0 124.0 1649.5 113.5 1647.0 108.0 1647.5 91.5 1645.5 85.0 1644.5 55.5 1643.5 54.0 1643.5 48.5 1641.5 42.0 1642.5 39.0 1641.5 30.5 1640.0 26.0 1635.5 21.5Z"/></symbol><symbol id="sLine" viewBox="23 26 1042 332"><path fill="currentColor" fill-rule="evenodd" d="M860.0 283.5 859.0 288.5 861.0 293.5 862.0 303.0 869.5 317.0 882.5 332.5 901.0 343.5 917.0 348.5 921.5 351.5 935.0 351.5 936.5 352.5 942.0 352.5 943.5 351.5 953.0 352.0 968.5 345.5 975.5 339.5 982.5 335.5 983.5 331.0 981.5 329.0 977.5 329.0 965.0 333.0 949.5 334.0 948.0 333.0 941.5 333.0 936.0 331.0 931.5 331.0 921.0 326.0 912.5 324.0 893.5 312.5 872.0 289.0 866.0 280.0 862.5 280.0ZM215.5 275.5 214.0 279.0 215.0 281.5 215.0 285.0 214.0 286.5 215.0 300.0 218.0 309.0 224.0 321.0 239.5 337.5 245.0 340.5 251.5 346.5 260.5 350.5 263.0 350.5 273.5 355.5 297.0 356.5 303.5 354.5 310.0 354.5 321.0 348.5 324.5 345.5 325.0 344.0 323.5 342.0 320.0 343.0 296.5 342.0 286.0 338.0 275.5 336.0 269.5 333.0 252.5 320.5 239.0 307.0 227.5 290.0 222.0 275.0 220.0 273.5 217.5 273.5ZM266.0 215.0 266.0 216.5 268.5 218.5 281.0 218.5 286.5 221.5 295.5 221.5 300.5 224.5 316.0 228.5 330.0 236.5 351.0 255.5 369.5 285.0 370.0 289.0 373.5 297.5 377.5 300.5 383.0 300.5 384.5 301.5 388.0 301.5 389.5 300.5 397.0 301.5 403.5 298.5 414.0 298.5 415.5 299.5 430.0 299.5 431.5 298.5 465.0 298.5 466.5 297.5 472.0 297.5 473.5 298.5 489.0 298.5 490.5 297.5 525.0 298.5 526.5 297.5 539.0 297.5 540.5 296.5 551.0 297.5 554.5 295.5 558.5 296.5 579.0 295.5 585.5 297.5 591.0 297.5 596.5 295.5 610.0 296.5 611.5 295.5 634.0 295.5 640.5 294.0 657.0 294.5 658.5 293.5 664.5 293.5 668.0 295.5 673.5 294.0 684.0 295.5 690.5 293.5 701.5 293.0 708.0 293.5 709.5 294.5 716.0 294.5 717.5 293.5 731.0 294.5 736.5 292.5 745.5 294.5 747.5 293.5 772.5 292.0 783.0 293.5 787.5 291.5 799.0 292.5 800.5 291.5 807.0 291.5 808.5 290.5 820.0 292.0 824.5 291.5 826.5 289.5 826.5 288.0 824.0 286.0 810.5 286.0 809.0 285.0 804.5 285.0 803.0 286.0 799.5 286.0 798.0 285.0 780.5 286.0 779.0 285.0 763.5 285.0 762.0 284.0 720.5 284.0 719.0 283.0 712.0 282.5 696.5 285.0 695.0 284.0 686.5 284.0 685.0 283.0 653.5 283.0 652.0 282.0 620.5 282.0 619.0 281.0 595.5 281.0 594.0 280.0 567.5 280.0 566.0 279.0 555.5 279.0 554.0 278.0 549.5 278.0 548.0 279.0 535.5 278.0 529.0 280.0 524.5 280.0 518.0 278.0 500.5 278.0 499.0 279.0 488.5 278.0 487.0 279.0 483.5 279.0 476.0 277.0 443.5 277.0 442.0 278.0 434.5 278.0 430.0 276.0 413.5 276.0 412.0 275.0 401.5 276.0 396.5 273.5 393.0 270.0 382.5 255.5 365.5 238.0 356.0 231.0 351.5 229.0 346.5 224.5 328.0 215.0 321.5 215.0 311.0 211.0 301.5 210.0 300.0 209.0 287.5 209.0 286.0 210.0 274.0 209.0ZM818.5 113.5 813.0 101.0 810.0 98.0 785.0 82.0 778.5 81.0 771.5 78.0 767.5 75.0 760.5 75.0 752.0 71.0 748.5 71.0 740.0 68.0 737.5 68.0 728.0 64.0 708.5 63.0 704.0 61.0 692.5 59.0 689.0 57.0 673.5 58.0 672.0 57.0 656.5 56.0 651.0 54.0 634.5 55.0 633.0 54.0 625.5 54.0 624.0 53.0 620.0 54.0 550.5 55.0 547.0 57.0 537.5 57.0 532.0 59.0 519.5 59.0 510.0 62.0 503.5 62.0 498.0 64.0 489.5 64.0 469.0 70.0 463.5 70.0 458.0 72.0 454.5 72.0 443.0 78.0 435.5 78.0 424.0 83.0 418.5 84.0 408.0 90.0 387.0 99.0 380.5 103.0 379.5 106.0 382.0 107.0 392.0 104.5 404.5 99.5 410.0 99.5 427.5 92.5 431.0 92.5 438.5 89.5 447.0 88.5 450.5 86.5 454.0 86.5 462.5 83.5 470.0 83.5 475.5 81.5 488.0 80.5 495.5 77.5 504.0 77.5 505.5 76.5 516.0 75.5 522.5 73.5 531.0 73.5 539.5 71.5 555.0 71.5 562.5 69.5 587.0 69.5 588.5 68.5 614.0 68.5 617.0 67.5 618.5 68.5 627.0 68.5 628.5 69.5 634.0 69.5 635.5 68.5 645.0 68.5 649.0 69.5 650.5 68.5 654.0 68.5 655.5 69.5 670.0 70.5 678.5 72.5 687.0 71.5 688.5 72.5 696.0 72.5 701.5 74.5 708.0 74.5 712.0 76.5 721.0 76.5 728.5 79.5 734.0 79.5 743.0 83.5 751.0 84.5 760.5 89.5 765.0 90.5 776.0 98.5 779.0 103.5 779.0 107.5 773.0 116.5 758.0 125.0 750.0 128.0 741.5 129.0 734.0 132.0 728.5 132.0 723.0 135.0 714.5 136.0 705.0 139.0 692.5 139.0 691.0 140.0 670.5 142.0 669.0 143.0 661.5 142.0 657.0 144.0 651.5 144.0 650.0 145.0 642.5 145.0 641.0 146.0 633.5 146.0 632.0 147.0 618.5 147.0 610.0 149.0 594.5 149.0 592.5 148.0 586.0 150.0 568.5 150.0 567.0 149.0 561.5 149.0 554.0 151.0 530.5 150.0 527.0 152.0 523.5 152.0 519.0 150.0 514.5 150.0 513.0 151.0 491.5 151.0 490.0 150.0 483.5 150.0 482.0 151.0 462.5 151.0 461.0 152.0 426.5 152.0 422.0 154.0 407.5 154.0 406.0 155.0 390.5 155.5 380.0 158.0 358.5 159.0 340.0 164.0 327.5 164.0 324.0 166.0 316.0 168.0 311.5 168.0 296.5 172.0 290.0 175.0 276.5 178.0 271.5 181.0 268.5 181.0 261.0 186.0 258.5 186.0 245.0 192.0 233.5 199.0 216.0 212.5 201.5 233.0 199.0 240.5 199.0 243.0 196.0 251.5 197.0 278.5 199.5 279.5 201.5 277.5 202.5 264.5 205.5 258.0 205.5 254.5 207.5 247.5 212.5 238.5 222.0 226.5 233.5 215.0 246.5 206.5 256.0 202.5 260.5 198.5 264.5 197.5 269.5 194.5 276.0 193.5 282.5 190.5 288.0 190.5 293.5 187.5 304.0 185.5 307.5 183.5 318.0 182.5 328.5 177.5 345.0 176.5 346.5 175.5 361.0 175.5 362.5 174.5 382.0 173.5 383.5 172.5 391.0 172.5 392.5 171.5 408.0 171.5 409.5 172.5 413.0 172.5 414.5 171.5 425.0 170.5 426.5 169.5 441.0 169.5 442.5 168.5 491.0 167.5 492.5 166.5 522.0 165.5 523.5 164.5 567.0 163.5 568.5 162.5 577.0 163.0 582.5 161.5 621.0 160.5 622.5 159.5 629.0 159.5 630.5 158.5 645.0 158.5 646.5 157.5 657.0 157.5 658.5 158.5 662.0 158.5 667.5 156.5 691.0 155.5 699.5 153.5 711.0 153.5 715.5 151.5 734.0 150.5 735.5 149.5 752.0 147.5 760.5 144.5 766.0 144.5 775.5 141.5 783.0 141.5 790.5 137.5 801.0 134.5 811.0 128.5 816.5 123.0 818.5 118.0ZM1062.5 198.5 1060.5 193.0 1060.5 188.5 1055.5 176.0 1055.5 172.5 1048.5 160.5 1047.5 154.0 1038.0 143.0 1035.5 138.5 1031.0 134.0 1027.5 133.0 1022.0 128.0 1010.0 121.0 1002.5 120.0 993.0 115.0 988.5 115.0 981.0 113.0 964.5 112.0 963.0 111.0 953.5 111.0 945.0 108.0 933.5 108.0 926.0 105.0 921.0 105.0 915.0 102.0 905.5 101.0 899.0 98.0 887.5 95.0 881.5 91.5 875.5 91.0 867.0 85.0 864.5 85.0 858.0 82.0 855.0 82.0 843.0 76.0 837.5 75.0 825.0 68.0 816.5 66.0 800.0 57.0 790.5 55.0 782.0 50.0 774.5 49.0 768.0 46.0 761.5 45.0 758.5 43.0 751.5 44.0 737.0 40.0 731.5 40.0 730.0 39.0 725.5 39.0 718.0 37.0 712.5 37.0 708.0 35.0 684.5 34.0 683.0 33.0 670.5 33.0 663.0 31.0 647.5 31.0 646.0 30.0 634.5 30.0 633.0 29.0 628.5 29.0 627.0 30.0 602.5 30.0 601.0 29.0 588.5 28.0 587.0 29.0 575.5 29.0 574.0 30.0 539.5 30.0 538.0 31.0 531.5 31.0 530.0 32.0 520.5 32.0 515.0 34.0 507.5 33.5 501.0 35.0 495.5 34.5 490.0 36.0 485.5 36.0 481.0 38.0 470.5 39.0 466.0 41.0 461.5 41.0 453.0 44.0 445.5 45.0 435.0 49.0 426.5 50.0 410.0 58.0 407.5 58.0 398.0 62.0 394.5 62.0 387.5 64.0 361.0 76.0 348.5 80.0 339.0 85.0 332.5 87.0 328.0 90.0 316.5 93.0 310.5 96.0 307.0 99.0 284.5 105.0 271.0 111.0 267.5 111.0 251.0 117.0 246.5 117.0 240.0 120.0 232.5 121.0 220.0 125.0 203.5 126.0 195.0 129.0 183.5 130.0 180.0 132.0 171.5 132.0 163.0 136.0 157.5 136.0 153.0 138.0 148.5 138.0 141.0 141.0 132.5 141.0 115.5 146.0 112.0 148.0 108.5 148.0 103.0 151.0 100.5 151.0 89.5 155.0 68.5 167.0 50.5 180.0 37.0 196.5 28.0 215.5 28.0 220.0 25.0 228.5 25.0 250.0 31.0 263.0 41.5 273.5 63.5 285.5 69.0 286.5 75.5 289.5 92.0 292.5 97.5 294.5 104.0 294.5 112.5 296.5 120.0 296.5 125.5 298.5 131.0 298.5 132.5 299.5 138.0 299.5 139.5 298.5 157.0 298.5 159.5 299.5 163.5 298.5 164.5 297.5 163.5 294.5 156.0 292.0 147.5 291.0 143.0 289.0 137.5 289.0 136.0 288.0 130.5 288.0 119.0 285.0 114.5 285.0 110.0 283.0 103.5 283.0 97.0 280.0 85.5 278.0 75.5 273.0 66.5 270.0 57.5 263.5 50.0 256.0 46.5 251.0 41.5 235.0 42.5 223.5 46.5 212.5 57.0 197.5 61.5 193.0 74.5 183.5 81.0 180.5 86.5 176.5 117.5 162.5 129.5 158.5 137.0 157.5 142.5 154.5 151.0 153.5 158.5 149.5 170.0 147.5 176.5 144.5 184.0 143.5 187.5 141.5 193.0 141.5 213.5 136.5 220.0 136.5 221.5 135.5 225.0 136.0 233.0 134.5 240.5 130.5 252.0 128.5 263.5 124.5 270.0 124.5 278.5 120.5 281.0 120.5 292.0 116.5 307.5 109.5 315.5 108.5 321.5 104.5 334.5 100.5 341.5 96.5 354.0 92.5 360.5 88.5 366.0 87.5 369.5 85.5 380.0 82.5 394.5 75.5 406.5 71.5 409.0 71.5 414.5 68.5 418.0 68.5 430.5 63.5 434.0 63.5 445.5 59.5 449.0 59.5 458.5 56.5 462.0 56.5 468.5 54.5 475.0 54.5 487.5 50.5 504.0 51.5 517.5 47.5 532.0 47.5 533.5 46.5 547.0 46.5 548.5 45.5 581.0 45.5 582.5 44.5 611.0 44.5 612.5 43.5 617.0 43.5 622.5 45.5 632.0 44.5 637.5 46.5 649.0 45.5 650.5 46.5 656.0 46.5 659.5 48.5 666.0 48.5 669.0 47.5 675.5 49.5 681.0 48.0 689.5 51.5 695.0 51.5 696.5 50.5 699.5 51.5 711.0 51.5 719.5 54.5 726.0 54.5 734.5 57.5 741.0 57.5 747.5 60.5 751.0 60.5 757.0 62.5 762.0 65.5 766.0 65.5 770.5 67.5 773.0 67.5 781.5 71.5 785.0 71.5 793.5 78.0 798.0 77.5 807.0 80.5 817.0 85.5 824.0 90.5 830.0 90.5 839.5 95.5 847.0 96.5 856.0 99.5 868.0 106.5 872.5 106.5 880.5 113.0 880.5 115.0 882.5 117.0 884.5 117.0 888.5 114.5 908.0 115.5 913.0 118.5 920.0 117.0 932.5 121.5 942.0 122.5 943.5 123.5 950.0 123.0 953.5 124.5 959.0 124.5 966.5 127.5 974.5 126.0 982.0 126.5 987.5 129.5 994.5 131.5 1002.0 136.5 1006.0 141.0 1010.0 143.0 1025.0 161.0 1026.0 166.5 1032.0 174.0 1032.0 179.0 1037.5 185.5 1036.5 190.0 1037.0 193.0 1042.0 202.0 1042.0 205.5 1040.0 209.5 1043.0 215.5 1043.0 228.0 1040.0 235.0 1040.5 239.0 1036.0 244.5 1035.0 247.5 1032.0 249.5 1028.0 254.5 1025.5 256.0 1022.0 255.5 1016.5 251.0 1015.5 248.5 1008.5 240.5 1001.0 234.0 980.5 221.0 962.0 213.0 943.0 208.0 937.5 208.0 936.0 207.0 918.5 205.0 917.0 204.0 906.5 205.0 903.5 208.0 907.0 211.5 913.0 211.5 917.5 213.5 933.0 214.5 939.0 216.5 947.0 221.5 954.0 222.5 961.5 228.5 970.0 232.5 976.5 238.5 981.0 245.5 985.5 249.0 986.5 252.5 993.0 259.5 994.0 263.0 999.5 271.0 1001.0 277.0 1006.5 281.5 1023.0 278.5 1038.0 271.0 1045.5 263.0 1053.5 252.0 1055.5 248.0 1056.5 239.5 1061.5 229.0 1061.5 218.5 1062.5 217.0 1061.5 205.5 1062.5 204.0Z"/></symbol>
+    <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C9D2E0"/><stop offset="1" stop-color="#6F7E9B"/></linearGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4556"/><stop offset=".6" stop-color="#151A22"/><stop offset="1" stop-color="#0B0E13"/></linearGradient>
+    <linearGradient id="gChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F5F9"/><stop offset="1" stop-color="#7E8896"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#D5DCE8"/><stop offset="1" stop-color="#8E9BB4"/></linearGradient>
+    <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D6" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/></linearGradient>
+    <clipPath id="cBody"><path d="M88 50 Q150 40 212 50 L246 100 Q260 100 260 112 L264 160 Q264 170 254 170 L46 170 Q36 170 36 160 L40 112 Q40 100 54 100 Z"/></clipPath>
+  </defs>
+</svg>
+
+<div id="intro" role="dialog" aria-label="Welcome to Shree Car Jewel">
+  <div class="spot"></div><div class="floor"></div>
+  <div class="icar" id="icar"></div>
+  <div class="ib">
+    <svg class="gemL" viewBox="0 0 24 24"><use href="#sEmb"/></svg>
+    <svg class="iname" role="img" aria-label="Shree Car Jewel"><use href="#sWord"/></svg>
+    <div class="isub">20 years of trust · Accessories &amp; Workshop</div>
+    <div class="iwel" id="iwel"></div>
+    <button class="enter" id="enter">Step inside →</button>
+  </div>
+  <div class="shutter"><svg class="semb" viewBox="0 0 24 24"><use href="#sEmb"/></svg></div>
+  <button class="skip" id="skip">Skip</button>
+</div>
+
+<canvas id="fx"></canvas>
+<div class="wrap" id="wrap">
+  <header class="top">
+    <div class="mark"><svg viewBox="0 0 24 24"><use href="#sEmb"/></svg></div>
+    <div><svg class="wm" role="img" aria-label="Shree Car Jewel"><use href="#sWord"/></svg><div class="tg">Accessories · Workshop</div></div>
+    <div class="badge">20 yrs of trust</div>
+  </header>
+  <div class="stage"><div class="bubble" id="bubble"></div><div id="scar"></div></div>
+  <main id="app" aria-live="polite"></main>
+  <p class="foot"><a href="https://comedgelabs.com" target="_blank" rel="noopener">Comedge Labs</a> · custom software for your business · made with Chat Lead</p>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ============ CONFIG · Shree Car Jewel ============ */
+const CONFIG = {
+  biz: 'Shree Car Jewel',
+  shopWhatsApp: '',      // accessories shop WhatsApp, digits with 91. Empty = demo sheet
+  workshopWhatsApp: '',  // workshop WhatsApp (can be the same number)
+  shopArea: 'Mahavir Nagar, Kandivali',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Shree Car Jewel Mahavir Nagar Kandivali'),
+  scriptUrl: '', sharedKey: ''   // Lead Desk Apps Script (Google Sheet log)
+};
+
+/* ============ ICONS ============ */
+const I = {
+  seat:'<path d="M9 3h4a2 2 0 0 1 2 2.2L14 13H8L7 5.2A2 2 0 0 1 9 3z"/><path d="M5 13h13l-1.2 4H6.2zM8 17v4M15 17v4"/>',
+  mats:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/>',
+  music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  cam:'<rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/>',
+  wheel:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v6M12 14.5v6M3.5 12h6M14.5 12h6"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>',
+  shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  spray:'<rect x="6" y="9" width="8" height="12" rx="2"/><path d="M8 9V6h4v3M12 4h2M17 5h1M17 8h3M17 11h1"/>',
+  doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
+  battery:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M6.5 13h3M15 11.5v3M13.5 13h3"/>',
+  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
+  pin:'<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  gem:'<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5M12 9v11"/>',
+  car:'<path d="M5 16v-5l2-5h10l2 5v5M3 16h18v3H3zM7 19v2M17 19v2M5 11h14"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const WA = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>';
+
+/* ============ CONTENT (sample, edit to his real range) ============ */
+const V = {
+  acc: { t:'Accessories', q:'What would you like to add?', ic:'gem',
+    items:[
+      ['Seat covers','Leatherette, custom fit','seat','shine','Fresh new seats! ✨'],
+      ['Floor mats','7D, 3D, rubber','mats','shine','Clean floors 👌'],
+      ['Music system','Android screen, speakers','music','bounce','Turn it up! 🎶'],
+      ['Lights','LED, fog, ambient','bulb','flash','Look at my eyes! 💡'],
+      ['Cameras','Dashcam, reverse camera','cam','flash','Safety first 📷'],
+      ['Alloy wheels','Wheels & tyres','wheel','bounce','New shoes! 😎'],
+      ['Chrome & styling','Body kits, garnish','spark','shine','Shiny me ✨'],
+      ['Coating & PPF','Ceramic, paint protection','shield','shine','Mirror finish 🪞'],
+      ['Car care','Perfume, polish, covers','drop','shine','Smells nice 🌸'],
+      ['Something else','Tell us at the end','plus','cheer','Ask away! 🙌']
+    ]},
+  work: { t:'Service & Workshop', q:'What does your car need?', ic:'wrench',
+    items:[
+      ['General service','Oil, filters, checks','wrench','fix','Tune-up time 🔧'],
+      ['Denting & painting','Scratches, dents, full paint','spray','shine','Like new again ✨'],
+      ['Accident repair','Insurance claim help','doc','fix','We\'ll handle it 🤝'],
+      ['AC service','Cooling, gas, smell','snow','flash','Chill vibes ❄️'],
+      ['Brakes & suspension','Noise, pull, bumps','wheel','bounce','Smooth ride 👌'],
+      ['Battery & tyres','Check, replace, align','battery','flash','Fully charged ⚡'],
+      ['Wash & detailing','Interior, exterior, polish','drop','shine','Sparkle mode ✨'],
+      ['Something feels wrong','Noise, warning light','alert','fix','Let\'s check it 🧐']
+    ]}
+};
+const BRANDS = ['Maruti Suzuki','Hyundai','Tata','Mahindra','Honda','Toyota','Kia','MG','Skoda / VW','Other'];
+const WHEN = { acc:['Today','This weekend','Just checking prices'], work:['Today','Tomorrow','This week'] };
+
+/* ============ HELPERS + STATE ============ */
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean = (s, n = 60) => (s || '').replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+const cap = s => s.replace(/(^|\s)\S/g, c => c.toUpperCase());
+const first = s => (s || '').split(' ')[0];
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const KEY = 'scj_lead_v1', saved = store.get(KEY) || {};
+const urlName = cap(clean(P.get('name'), 30)), urlPhone = (P.get('phone') || '').replace(/\D/g, '').slice(-10);
+const S = { v:'', items:[], brand:saved.brand || '', model:saved.model || '', when:'', pickup:'', note:'',
+  name: urlName || saved.name || '', phone: urlPhone || saved.phone || '',
+  code: 'SCJ-' + Math.random().toString(36).slice(2, 6).toUpperCase(), src: P.get('src') || 'direct', ref: clean(P.get('ref'), 30) };
+const persist = () => store.set(KEY, { name:S.name, phone:S.phone, brand:S.brand, model:S.model });
+const plateText = () => (first(S.name) || 'SHREE').toUpperCase().slice(0, 10);
+
+function carSVG(){
+  return `<svg class="car m-idle" viewBox="0 0 300 210" role="img" aria-label="Shree Car Jewel car">
+  <g class="beams"><path d="M80 126 L-30 210 L125 210 Z" fill="url(#gBeam)"/><path d="M220 126 L175 210 L330 210 Z" fill="url(#gBeam)"/></g>
+  <ellipse cx="150" cy="196" rx="120" ry="9" fill="#000" opacity=".6"/>
+  <rect x="50" y="148" width="36" height="46" rx="8" fill="#08090B"/><rect x="214" y="148" width="36" height="46" rx="8" fill="#08090B"/>
+  <path d="M55 180h26M55 186h26M219 180h26M219 186h26" stroke="#1E2127" stroke-width="2"/>
+  <g class="fig">
+    <path d="M46 90h-18a7 7 0 0 0-7 7v6a4 4 0 0 0 4 4h21z" fill="url(#gBody)"/><path d="M254 90h18a7 7 0 0 1 7 7v6a4 4 0 0 1-4 4h-21z" fill="url(#gBody)"/>
+    <path d="M88 50 Q150 40 212 50 L246 104 L54 104 Z" fill="url(#gBody)"/>
+    <path d="M96 57 Q150 49 204 57 L232 100 L68 100 Z" fill="url(#gGlass)"/>
+    <path d="M112 62 L96 95M126 60 L114 82" stroke="#fff" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>
+    <path d="M40 112 Q40 100 54 100 L246 100 Q260 100 260 112 L264 160 Q264 170 254 170 L46 170 Q36 170 36 160 Z" fill="url(#gBody)"/>
+    <path d="M58 105 Q150 97 242 105" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g clip-path="url(#cBody)"><rect class="sweep" x="0" y="30" width="34" height="170" fill="#fff" opacity=".28" transform="skewX(-18)"/></g>
+    <path d="M50 113 L106 117 L101 133 L58 131 Q48 129 50 113Z" fill="#171A20" stroke="url(#gChrome)" stroke-width="2"/>
+    <path d="M250 113 L194 117 L199 133 L242 131 Q252 129 250 113Z" fill="#171A20" stroke="url(#gChrome)" stroke-width="2"/>
+    <path class="hl" d="M55 117 L101 120 L98 129 L60 128Z"/><path class="hl" d="M245 117 L199 120 L202 129 L240 128Z"/>
+    <path d="M58 121.5 L99 123.5M242 121.5 L201 123.5" stroke="#CFEFFF" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+    <rect x="112" y="115" width="76" height="27" rx="9" fill="#0C0E12" stroke="url(#gChrome)" stroke-width="2.5"/>
+    <path d="M119 122.5h62M119 128.5h62M119 134.5h62" stroke="#353B46" stroke-width="2"/>
+    <use href="#sEmb" x="141" y="117" width="18" height="22" style="color:#E9EEF6"/>
+    <path d="M44 146H256Q263 146 263 153V162Q263 170 255 170H45Q37 170 37 162V153Q37 146 44 146Z" fill="#1A1D23"/>
+    <path d="M44 146H256" stroke="#fff" stroke-opacity=".12"/>
+    <circle cx="68" cy="157" r="5" fill="#FFF3C4" opacity=".9"/><circle cx="232" cy="157" r="5" fill="#FFF3C4" opacity=".9"/>
+    <rect x="106" y="148.5" width="88" height="19" rx="3" fill="#F7F7F2" stroke="#111" stroke-width="1.5"/>
+    <text class="pt" x="150" y="162.5" text-anchor="middle" font-family="Saira,sans-serif" font-weight="800" font-size="11.5" fill="#111" letter-spacing="1.2">${esc(plateText())}</text>
+  </g>
+  <path class="spk" style="transform-origin:40px 60px" d="M40 50v20M30 60h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="spk" style="transform-origin:262px 72px" d="M262 64v16M254 72h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="spk" style="transform-origin:200px 40px" d="M200 34v12M194 40h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+}
+function setPlate(){ document.querySelectorAll('.pt').forEach(t => t.textContent = plateText()); }
+function pose(p, say){
+  const c = document.querySelector('#scar .car'); if (c) c.setAttribute('class', 'car m-' + p);
+  if (say !== undefined){ const b = $('bubble'); b.style.display = say ? '' : 'none'; b.textContent = say; b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; }
+}
+function go(html){ $('app').innerHTML = `<div class="screen">${html}</div>`; }
+function up(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2800); }
+function openUrl(u){ const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+function mode(){ $('wrap').classList.toggle('acc-mode', S.v === 'acc'); }
+const prog = (n, t) => `<div class="prog"><button class="back" id="back">← Back</button><div class="bar"><i style="width:${n / t * 100}%"></i></div><small>${n} of ${t}</small></div>`;
+
+/* ============ HOME ============ */
+function home(){
+  S.v = ''; mode();
+  pose('idle', S.name ? `Welcome, ${first(S.name)}! 👋` : S.ref ? `${first(S.ref)} sent you! 🎁` : 'Hi! Where to today? 🚗');
+  go(`<h1>Everything your car needs, from one trusted name</h1>
+    <p class="lead">For 20 years, car owners have trusted Shree Car Jewel. Pick what you need, answer 3 quick taps, and we reply on WhatsApp.</p>
+    <div class="verts">
+      <button class="vert acc" data-v="acc"><span class="ic">${ico('gem')}</span><span><b>Accessories</b><small>Seat covers, mats, music, lights, cameras and more</small><span class="where">${ico('pin')}Shop at ${esc(CONFIG.shopArea)}</span></span><span class="arr">›</span></button>
+      <button class="vert wrk" data-v="work"><span class="ic">${ico('wrench')}</span><span><b>Service &amp; Workshop</b><small>Servicing, AC, accident repair, denting &amp; painting</small><span class="where">${ico('wrench')}One workshop for every job</span></span><span class="arr">›</span></button>
+    </div>
+    <div class="trust"><div><b>20 yrs</b>of trust</div><div><b>Shop</b>accessories</div><div><b>Workshop</b>service to paint</div></div>`);
+  document.querySelectorAll('.vert').forEach(b => b.onclick = () => { S.v = b.dataset.v; S.items = []; S.when = ''; S.pickup = ''; mode(); items(); up(); });
+}
+
+/* ============ STEP 1 · what ============ */
+function items(){
+  const v = V[S.v];
+  pose(S.v === 'acc' ? 'shine' : 'fix', S.v === 'acc' ? 'Make me shine! ✨' : 'Tell me what hurts 🔧');
+  go(`${prog(1, 3)}<div class="q">${v.q}</div><div class="qs">Tap all that apply</div>
+    <div class="opts">${v.items.map(([t, s, ic], i) => `<button class="opt ${S.items.includes(t) ? 'on' : ''}" data-i="${i}" style="animation-delay:${i * .04}s"><span class="ic">${ico(ic)}</span><span>${esc(t)}<small>${esc(s)}</small></span><span class="tick">✓</span></button>`).join('')}</div>
+    <div class="sticky"><button class="btn go" id="next" ${S.items.length ? '' : 'disabled'}>${S.items.length ? `Continue with ${S.items.length} →` : 'Continue →'}</button></div>`);
+  $('back').onclick = () => { home(); up(); };
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const it = v.items[+b.dataset.i], t = it[0];
+    S.items = S.items.includes(t) ? S.items.filter(x => x !== t) : [...S.items, t];
+    b.classList.toggle('on');
+    if (S.items.includes(t)) pose(it[3], it[4]);
+    const n = $('next'); n.disabled = !S.items.length; n.textContent = S.items.length ? `Continue with ${S.items.length} →` : 'Continue →';
+  });
+  $('next').onclick = () => { carStep(); up(); };
+}
+
+/* ============ STEP 2 · your car ============ */
+function carStep(){
+  pose('flash', 'Which car am I? 🤔');
+  go(`${prog(2, 3)}<div class="q">Which car do you drive?</div><div class="qs">So we suggest parts and prices that fit</div>
+    <div class="chips" id="brands">${BRANDS.map((b, i) => `<button class="chip ${b === S.brand ? 'on' : ''}" style="animation-delay:${i * .03}s">${esc(b)}</button>`).join('')}</div>
+    <label class="lbl" for="md">Model <i>(optional)</i></label>
+    <input class="inp" id="md" maxlength="30" placeholder="e.g. Creta, Nexon, Swift" value="${esc(S.model)}" autocomplete="off">
+    <div class="err" id="err"></div>
+    <div class="sticky"><button class="btn go" id="next">Continue →</button></div>`);
+  $('back').onclick = () => { items(); up(); };
+  document.querySelectorAll('#brands .chip').forEach(b => b.onclick = () => {
+    S.brand = b.textContent; document.querySelectorAll('#brands .chip').forEach(x => x.classList.toggle('on', x === b));
+    pose('cheer', S.brand === 'Other' ? 'Every car is welcome! 🙌' : `${S.brand.split(' ')[0]}! Nice 😎`); $('err').textContent = '';
+  });
+  $('next').onclick = () => {
+    if (!S.brand){ $('err').textContent = 'Please pick your car brand.'; pose('flash', 'Pick a brand 👆'); return; }
+    S.model = cap(clean($('md').value, 30)); details(); up();
+  };
+}
+
+/* ============ STEP 3 · details ============ */
+function details(){
+  const w = S.v === 'work';
+  pose('bounce', 'Last step! 🏁');
+  go(`${prog(3, 3)}<div class="card" style="margin-top:4px">
+      <h2>${w ? 'Book your car in' : 'Where should we send prices?'}</h2>
+      <p class="sub">${w ? 'Our workshop team will confirm the slot on WhatsApp.' : 'We\'ll send options and prices for your car on WhatsApp.'}</p>
+      <label class="lbl" for="nm">Your name</label><input class="inp" id="nm" autocomplete="name" maxlength="40" placeholder="e.g. Rahul Shah" value="${esc(S.name)}">
+      <label class="lbl" for="ph">WhatsApp number</label><div class="phone"><div class="cc">+91</div><input class="inp" id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210" value="${esc(S.phone)}"></div>
+      <span class="lbl">${w ? 'When suits you?' : 'When would you visit the shop?'}</span>
+      <div class="chips" id="when">${WHEN[S.v].map(x => `<button class="chip ${x === S.when ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
+      ${w ? `<span class="lbl">Getting the car to us</span><div class="chips" id="pick">${["I'll drive in", 'Need pickup & drop'].map(x => `<button class="chip ${x === S.pickup ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>` : ''}
+      <label class="lbl" for="nt">Anything else? <i>(optional)</i></label><input class="inp" id="nt" maxlength="120" placeholder="${w ? 'e.g. scratch on rear bumper' : 'e.g. black and red seat covers'}" value="${esc(S.note)}">
+      <div class="err" id="err"></div>
+      <button class="btn go" id="sub">${w ? 'Create my job card →' : 'Get my price list →'}</button>
+      <div class="priv">🔒 Only used to reply to you. No spam.</div>
+    </div>`);
+  $('back').onclick = () => { carStep(); up(); };
+  $('ph').oninput = e => e.target.value = e.target.value.replace(/\D/g, '');
+  $('nm').oninput = e => { S.name = cap(clean(e.target.value, 40)); setPlate(); };
+  const pick = (id, key) => document.querySelectorAll(`#${id} .chip`).forEach(b => b.onclick = () => { S[key] = b.textContent; document.querySelectorAll(`#${id} .chip`).forEach(x => x.classList.toggle('on', x === b)); pose('flash'); });
+  pick('when', 'when'); if (w) pick('pick', 'pickup');
+  $('sub').onclick = () => {
+    const nm = cap(clean($('nm').value, 40)), ph = $('ph').value.replace(/\D/g, '');
+    if (nm.length < 2){ $('err').textContent = 'Please tell us your name.'; return; }
+    if (ph.length !== 10 || !/^[6-9]/.test(ph)){ $('err').textContent = 'Please enter a 10-digit WhatsApp number.'; return; }
+    S.name = nm; S.phone = ph; S.note = clean($('nt').value, 120); persist(); setPlate();
+    ping(S.v === 'work' ? 'workshop_booking' : 'accessories_enquiry'); done(); up();
+  };
+}
+
+/* ============ DONE · job card ============ */
+function done(){
+  const w = S.v === 'work', car = [S.brand === 'Other' ? '' : S.brand, S.model].filter(Boolean).join(' ') || 'My car';
+  pose('cheer', `All set, ${first(S.name)}! 🎉`); confetti(150);
+  go(`<div class="center"><span class="kick">✓ ${w ? 'Job card ready' : 'Price request ready'}</span></div>
+    <h1 style="margin-top:10px">Thank you, ${esc(first(S.name))}!</h1>
+    <p class="lead">One last tap: send it on WhatsApp and the ${w ? 'workshop' : 'shop'} team will reply${w ? ' to confirm your slot' : ' with options and prices'}.</p>
+    <div class="job">
+      <svg class="wmline" aria-hidden="true"><use href="#sLine"/></svg><div class="hd"><b>${w ? 'JOB CARD' : 'UPGRADE LIST'}</b><span>${esc(S.code)}</span></div>
+      <div class="plate">${esc(plateText())}</div>
+      <div class="car-l">${esc(car)}</div>
+      <div class="perf"></div>
+      <ul>${S.items.map(i => `<li><i>✓</i><span>${esc(i)}</span></li>`).join('')}${S.note ? `<li><i>✎</i><span>${esc(S.note)}</span></li>` : ''}</ul>
+      <div class="meta">${S.when ? `<span>${esc(S.when)}</span>` : ''}${S.pickup ? `<span>${esc(S.pickup)}</span>` : ''}<span>${w ? 'Workshop' : 'Shop · ' + esc(CONFIG.shopArea)}</span></div>
+    </div>
+    <div class="stack">
+      <button class="btn wa pulse" id="send">${WA}Send on WhatsApp</button>
+      ${w ? '' : `<a class="btn soft" href="${esc(CONFIG.mapsUrl)}" target="_blank" rel="noopener">${ico('pin')}Find the shop on Maps</a>`}
+    </div>
+    <button class="cross" id="cross"><span class="ic">${ico(w ? 'gem' : 'wrench')}</span><span><b>${w ? 'While it\'s with us, add an upgrade?' : 'Car due for a service too?'}</b><small>${w ? 'Seat covers, mats, music, lights' : 'Servicing, denting & painting at our workshop'}. Your details are saved.</small></span></button>
+    <div class="card">
+      <h2>Know someone with a car?</h2>
+      <p class="sub">Send them this link. It opens with their name on the number plate.</p>
+      <label class="lbl" for="sn">Their name</label><input class="inp" id="sn" maxlength="30" placeholder="e.g. Amit" autocomplete="off">
+      <div class="err" id="serr"></div>
+      <button class="btn soft" id="share">${WA}Share on WhatsApp</button>
+    </div>
+    <div class="stack"><button class="btn link" id="home">← Back to start</button></div>`);
+  $('send').onclick = () => {
+    const msg = `Hi ${CONFIG.biz}! 🚗\n${w ? 'I\'d like to book my car in' : 'I\'m interested in accessories'}\nName: ${S.name}\nCar: ${car}\n${w ? 'Work' : 'Looking for'}: ${S.items.join(', ')}${S.when ? '\nWhen: ' + S.when : ''}${S.pickup ? '\nPickup: ' + S.pickup : ''}${S.note ? '\nNote: ' + S.note : ''}\nRef: ${S.code}`;
+    ping('whatsapp_sent'); send(msg, w ? CONFIG.workshopWhatsApp : CONFIG.shopWhatsApp, w ? 'Workshop' : 'Accessories shop');
+  };
+  $('cross').onclick = () => { S.v = w ? 'acc' : 'work'; S.items = []; S.when = ''; S.pickup = ''; S.note = ''; mode(); items(); up(); };
+  $('home').onclick = () => { home(); up(); };
+  $('share').onclick = () => {
+    const n = cap(clean($('sn').value, 30)); if (!n){ $('serr').textContent = 'Type their name.'; return; } $('serr').textContent = '';
+    const link = location.origin + location.pathname + '?' + new URLSearchParams({ name: n, ref: S.name, src: 'share' });
+    openUrl('https://wa.me/?text=' + encodeURIComponent(`🚗 ${n}, for car accessories or servicing I trust Shree Car Jewel. Have a look:\n${link}`));
+    ping('shared', { to: n }); $('sn').value = ''; pose('cheer', 'Thanks for the trust! 🙏'); confetti(50);
+  };
+}
+
+/* ============ SEND (demo shows what the owner receives) ============ */
+function send(msg, num, team){
+  if (num){ openUrl(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`); confetti(100); return; }
+  const d = new Date(), hh = d.getHours() % 12 || 12, mm = String(d.getMinutes()).padStart(2, '0');
+  $('sheetIn').innerHTML = `<div class="grab"></div><div class="center"><span class="kick">Demo · ${esc(team)}</span></div>
+    <h2 class="center" style="margin-top:8px">This lands on Shree Car Jewel's WhatsApp</h2>
+    <div class="wa-screen"><div class="wa-head"><div class="av"><svg viewBox="0 0 24 24" style="color:#fff"><use href="#sEmb"/></svg></div><div><b>${esc(CONFIG.biz)}</b><small>${esc(team)}</small></div></div>
+    <div class="wa-body"><div class="wa-msg">${esc(msg)}<time>${hh}:${mm} ${d.getHours() < 12 ? 'AM' : 'PM'} ✓✓</time></div></div></div>
+    <div class="note">📊 <span>The same lead lands in his Google Sheet with its source (Instagram, Google profile, shop QR, a friend's share), so he knows what brings customers in.</span></div>
+    <div class="stack"><button class="btn go" id="shok">Nice!</button></div>`;
+  $('sheet').classList.add('open'); confetti(110); pose('cheer', 'Sent! 🎉');
+  $('shok').onclick = () => $('sheet').classList.remove('open');
+}
+$('sheet').onclick = e => { if (e.target.id === 'sheet') $('sheet').classList.remove('open'); };
+
+/* ============ CONFETTI (ruby, gold, chrome) ============ */
+const cv = $('fx'), cx = cv.getContext('2d'), DPR = Math.min(devicePixelRatio || 1, 2);
+let bits = [], running = false;
+const size = () => { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; }; size(); addEventListener('resize', size);
+const COL = ['#3D7BFF','#76A6FF','#D5DCE8','#FFFFFF','#9FB3D9','#1D4BC0'];
+function confetti(n){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < n; i++) bits.push({ x: cv.width * (.2 + Math.random() * .6), y: cv.height * .3, vx: (Math.random() - .5) * 14 * DPR, vy: (-Math.random() * 13 - 4) * DPR,
+    w: (4 + Math.random() * 6) * DPR, h: (7 + Math.random() * 8) * DPR, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: COL[i % COL.length], life: 1 });
+  if (!running){ running = true; requestAnimationFrame(loop); }
+}
+function loop(){
+  cx.clearRect(0, 0, cv.width, cv.height);
+  bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .35 * DPR; b.vx *= .985; b.r += b.vr; b.life -= .006;
+    cx.save(); cx.globalAlpha = Math.max(b.life, 0); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); cx.restore(); });
+  bits = bits.filter(b => b.life > 0 && b.y < cv.height + 40);
+  if (bits.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+
+/* ============ LEAD DESK (Google Sheet) ============ */
+function ping(event, extra = {}){
+  if (!CONFIG.scriptUrl) return;
+  const body = JSON.stringify(Object.assign({ key: CONFIG.sharedKey, event, lead_id: S.code, name: S.name, mobile: S.phone,
+    vertical: S.v === 'work' ? 'Workshop' : S.v === 'acc' ? 'Accessories' : '', car: [S.brand, S.model].filter(Boolean).join(' '),
+    items: S.items.join(', '), when: S.when, pickup: S.pickup, note: S.note, source: S.src, referred_by: S.ref }, extra));
+  try{ fetch(CONFIG.scriptUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); }catch(e){}
+}
+
+/* ============ START · opening shutter ============ */
+$('icar').innerHTML = carSVG(); $('scar').innerHTML = carSVG();
+$('iwel').textContent = urlName ? `Welcome, ${urlName} 🙏` : '';
+home();
+let closed = false;
+function enter(){
+  if (closed) return; closed = true;
+  $('intro').classList.add('out'); setTimeout(() => $('intro').remove(), 750);
+  pose('cheer', urlName ? `Welcome, ${first(urlName)}! 👋` : 'Welcome in! 👋'); confetti(90);
+  setTimeout(() => { if (!S.v) pose('idle'); }, 2600);
+}
+$('enter').onclick = enter; $('skip').onclick = enter;
+if (matchMedia('(prefers-reduced-motion: reduce)').matches){ $('intro').remove(); closed = true; }
+else setTimeout(enter, 9000);
+ping('open');
+}
+</script>
+</body>
+</html>

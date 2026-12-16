@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shree Car Jewel · Owner Desk</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#081229">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: owner's own workbook, calm and quick, used standing at the counter
+   IDEA: a garage register: every car is a number plate, every visit a line in the book
+   PICTURE: number plates as the main object in every list; counts in large figures at the top
+   COLOUR and TYPE: his navy and silver card; Saira for plates and figures, Inter for text
+   LAYOUT: phone column, bottom tab bar: Send car · Workshop · Service due */
+:root{color-scheme:dark;--bg:#081229;--bg2:#0C1834;--card:#0F1E40;--card2:#14264F;--line:#223766;--ink:#F3F6FB;--ink2:#BAC6DD;--muted:#8697BA;
+  --blue:#3D7BFF;--blue2:#76A6FF;--silver:#D5DCE8;--ok:#2BC48A;--warn:#F5B547;--late:#FF6B6B;--wa:#25D366;
+  --disp:'Saira','Inter',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:16px/1.5 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 35% at 50% 0%,rgba(61,123,255,.18),transparent 70%)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.wrap{position:relative;max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.mark{width:42px;height:42px;border-radius:13px;background:#F1F4F9;color:#0E2457;display:grid;place-items:center;flex:none}
+.mark svg{width:28px;height:30px}
+.wm{display:block;width:150px;height:22px;color:var(--ink);margin-bottom:2px}
+.tg{font-size:12.5px;color:var(--muted)}
+.sync{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--warn)}.sync.live i{background:var(--ok)}
+h1{font-family:var(--disp);font-weight:700;font-size:26px;line-height:1.1}
+h2{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.2}
+.sub{color:var(--muted);font-size:14px;margin-top:3px}
+.sample{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,18,41,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tab{display:grid;justify-items:center;gap:2px;padding:7px 4px;border-radius:14px;font-size:12.5px;font-weight:600;color:var(--muted);min-height:52px;position:relative}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--ink);background:var(--card2)}
+.tab .dot{position:absolute;top:4px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:var(--late);color:#fff;font-size:11px;line-height:18px;padding:0 5px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat b{display:block;font-family:var(--disp);font-size:clamp(26px,8vw,34px);font-weight:700;line-height:1.05}
+.stat small{font-size:12px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+.stat.hi{background:linear-gradient(160deg,#1D3D8C,#122859);border-color:#2E55B0}
+.months{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px}
+.mrow{display:grid;grid-template-columns:40px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:13px;margin-top:8px}
+.mrow .bar{height:20px;background:#0A1530;border-radius:6px;overflow:hidden;display:flex}
+.mrow .bar i{display:block;height:100%}
+.mrow .bar .s{background:var(--blue)}.mrow .bar .o{background:#3A5288}
+.mrow b{font-family:var(--disp);text-align:right}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--blue)}
+.legend span+span::before{background:#3A5288}
+
+/* filters */
+.bar2{display:flex;gap:8px;margin-top:14px;align-items:center}
+.search{flex:1;background:#0A1530;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-size:16px;outline:none}
+.search:focus{border-color:var(--blue2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:500;min-height:42px;transition:all .15s}
+.chip.on{border-color:var(--blue);background:#16306A;color:#fff}
+.chips.sm .chip{padding:7px 12px;min-height:38px;font-size:13.5px}
+
+/* list rows */
+.list{display:grid;gap:10px;margin-top:12px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;animation:rise .35s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plate{display:inline-block;background:#F7F7F2;color:#111;border:2px solid #111;border-radius:6px;padding:1px 9px;font-family:var(--disp);font-weight:800;font-size:16px;letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 0 2px #F7F7F2}
+.who{font-size:14px;color:var(--ink2);line-height:1.3}
+.who b{color:var(--ink);font-weight:600}
+.st{margin-left:auto;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st.at{background:rgba(245,181,71,.15);color:var(--warn)}.st.dn{background:rgba(43,196,138,.15);color:var(--ok)}
+.st.late{background:rgba(255,107,107,.15);color:var(--late)}.st.soon{background:rgba(245,181,71,.15);color:var(--warn)}.st.ok{background:rgba(134,151,186,.15);color:var(--ink2)}
+.work{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.work span{font-size:12.5px;background:#0A1530;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ink2)}
+.work span.src{border-color:#2E55B0;color:var(--blue2)}
+.meta{font-size:12.5px;color:var(--muted);margin-top:8px}
+.acts{display:flex;gap:8px;margin-top:11px}
+.acts .btn{flex:1;min-height:44px;font-size:14.5px;padding:10px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;border:1.5px dashed var(--line);border-radius:18px;margin-top:12px}
+
+/* form */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:14px 0 7px}
+.lbl i{font-style:normal;font-weight:400;color:var(--muted)}
+.inp{width:100%;background:#0A1530;border:1.5px solid var(--line);border-radius:14px;padding:13px;font-size:16px;outline:none}
+.inp:focus{border-color:var(--blue2)}
+.inp.pl{font-family:var(--disp);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:19px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two .lbl{margin-top:14px}
+.hint{font-size:13px;color:var(--blue2);margin-top:7px;min-height:18px}
+.err{color:var(--late);font-size:13.5px;min-height:19px;margin-top:8px}
+.btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;border-radius:14px;padding:14px 16px;min-height:50px;font-family:var(--disp);font-size:16.5px;font-weight:700;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.go{background:linear-gradient(180deg,var(--blue2),var(--blue));color:#fff;box-shadow:0 8px 20px rgba(61,123,255,.3)}
+.btn.wa{background:var(--wa);color:#06371C}
+.btn.soft{background:var(--card2);border:1px solid var(--line);color:var(--ink)}
+.btn svg{width:19px;height:19px;flex:none}
+.set{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin-top:12px}
+
+/* sheet + lock + toast */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .in{width:100%;max-width:520px;background:var(--bg2);border-top:1px solid var(--line);border-radius:24px 24px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s;max-height:92vh;overflow:auto}
+.sheet.open .in{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:#2B4377;margin:0 auto 14px}
+.msg{background:#005C4B;color:#E9EDEF;border-radius:12px 0 12px 12px;padding:10px 12px;font-size:14px;white-space:pre-wrap;margin-top:12px}
+#lock{position:fixed;inset:0;z-index:60;background:radial-gradient(60% 40% at 50% 30%,#16285A,#050B1C 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+#lock .emb{width:64px;height:76px;color:#F1F4F9}
+#lock .wm{width:230px;height:34px;margin:14px auto 4px}
+.dots{display:flex;gap:14px;justify-content:center;margin:22px 0 8px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--silver);transition:background .15s}
+.dots i.f{background:var(--silver)}
+.dots.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;margin-top:10px}
+.pad button{height:64px;border-radius:50%;background:rgba(255,255,255,.07);font-family:var(--disp);font-size:24px;font-weight:600}
+.pad button:active{background:rgba(255,255,255,.18)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:70;background:#F3F6FB;color:#0B1633;padding:11px 16px;border-radius:14px;font-size:14px;opacity:0;transition:all .3s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sEmb" viewBox="20 21 324 398"><path fill="currentColor" fill-rule="evenodd" d="M50.5 109.0 47.0 111.5 43.5 117.5 34.0 140.5 25.0 177.0 22.0 204.0 22.0 230.5 23.0 249.5 30.0 286.5 35.5 302.0 44.5 319.5 46.5 321.0 49.0 320.0 49.5 310.5 53.0 308.5 61.0 321.5 70.0 332.0 85.5 341.5 95.5 342.5 106.5 337.0 110.5 332.5 114.5 324.5 118.5 311.5 119.0 283.0 116.0 268.5 111.5 258.5 97.5 238.0 80.5 217.0 67.0 196.5 62.0 184.5 54.5 157.0 53.5 131.5 55.0 113.0 53.0 109.5ZM170.0 23.0 161.0 25.5 153.0 25.5 129.5 33.0 114.0 40.0 110.0 44.0 110.5 48.0 120.0 55.0 125.5 57.5 134.5 56.5 138.0 60.5 139.0 65.5 138.5 84.0 141.0 93.5 140.5 120.0 137.5 120.5 127.0 105.0 116.0 96.0 108.5 93.0 100.0 93.5 93.5 97.5 89.0 102.0 84.5 109.5 82.0 122.0 81.0 136.5 83.5 147.5 91.5 164.5 122.0 203.5 137.5 230.5 144.0 254.5 145.0 266.5 147.0 273.0 146.0 284.0 147.0 300.0 144.5 323.5 141.0 335.0 140.0 346.5 133.5 362.5 125.5 375.0 117.5 383.5 110.0 387.0 108.0 389.5 108.0 392.5 119.0 401.0 139.0 410.5 170.0 417.5 187.5 417.5 214.5 414.0 238.0 405.5 247.0 399.5 246.5 397.0 242.5 395.5 229.5 395.0 221.5 392.5 203.0 390.0 200.0 388.0 199.5 383.5 205.0 368.0 209.0 362.5 212.5 362.5 229.5 372.5 237.0 374.0 245.5 373.5 253.5 371.0 260.5 364.5 263.5 348.5 264.0 332.0 263.0 309.5 264.0 301.5 263.5 274.0 262.0 266.5 265.5 263.0 287.0 263.5 291.5 267.0 289.0 277.0 290.0 306.0 288.5 325.5 290.0 341.5 288.5 350.0 290.5 361.0 294.0 361.5 299.5 356.0 316.0 330.5 330.0 299.0 339.5 261.5 342.5 234.5 342.5 217.0 340.0 184.5 331.0 149.5 323.5 131.0 320.5 128.5 311.0 126.5 299.5 115.5 293.0 112.0 283.5 108.5 270.5 106.0 258.0 106.0 245.0 108.5 229.5 115.5 220.0 123.5 212.0 135.0 208.0 147.0 208.0 157.5 210.0 168.0 215.5 179.0 229.0 194.0 253.0 205.5 276.5 206.5 286.0 205.0 299.0 200.0 311.5 189.5 316.0 189.0 317.5 191.0 316.0 201.5 310.0 218.5 306.0 222.5 292.5 228.0 282.0 230.0 254.5 230.0 233.0 225.0 211.5 214.0 197.5 203.0 187.5 189.5 180.5 176.0 176.5 152.0 180.5 131.0 192.5 111.5 198.0 105.5 209.5 96.5 226.0 87.5 256.0 81.5 276.0 82.5 290.0 86.0 295.0 85.5 295.5 83.0 288.5 73.5 269.5 55.5 250.0 42.0 227.0 31.5 207.5 25.5 195.5 23.0 188.0 24.0Z"/></symbol><symbol id="sWord" viewBox="21 19 1638 262"><path fill="currentColor" fill-rule="evenodd" d="M415.0 102.0 410.5 101.0 398.5 107.0 392.5 111.0 383.0 120.5 375.5 126.0 372.5 124.0 371.5 121.0 371.5 109.5 369.5 105.5 365.5 102.0 358.5 102.0 347.5 108.0 337.0 117.0 325.5 123.0 320.5 128.0 320.5 129.5 323.0 131.5 328.5 130.5 334.0 134.5 336.0 139.0 336.0 144.0 339.0 152.5 339.0 174.0 341.0 182.5 340.0 186.5 341.0 190.5 340.0 210.0 341.0 211.5 341.0 223.5 343.0 226.0 347.0 226.5 354.0 222.5 362.0 216.5 372.5 205.0 373.5 152.5 375.5 148.0 375.5 144.5 377.5 138.5 382.5 133.5 384.5 133.0 390.0 134.5 396.0 140.5 398.0 146.0 401.5 148.5 409.0 143.5 424.5 130.0 426.5 126.0 425.5 119.5 421.5 110.5ZM508.0 100.0 504.0 99.0 487.5 100.0 479.5 102.0 472.0 106.0 465.5 108.0 456.5 115.0 449.5 124.0 439.0 134.5 429.0 152.5 429.0 159.0 427.0 164.5 427.0 190.0 431.0 200.0 442.0 214.0 446.5 218.5 461.5 228.5 464.5 229.5 482.0 229.5 493.0 224.5 500.0 219.5 517.0 202.0 517.5 200.0 515.5 198.0 510.5 198.0 504.0 200.0 489.5 200.0 475.0 193.0 459.5 175.0 454.5 163.0 453.5 154.5 451.5 148.0 452.5 140.5 456.5 129.5 462.5 123.5 469.0 122.5 470.5 123.5 476.0 123.5 483.0 127.0 486.0 131.5 487.5 137.5 487.0 143.0 484.0 150.0 473.0 162.5 473.0 164.0 476.0 165.0 485.0 160.5 489.5 156.5 498.0 151.5 508.0 142.5 520.5 129.0 520.5 114.5 515.5 106.5ZM900.5 97.0 894.0 102.0 887.5 105.0 874.0 118.5 873.5 120.0 876.0 122.5 884.0 123.5 893.0 129.5 900.0 138.5 903.0 145.0 903.0 147.0 900.5 150.0 883.5 156.0 873.5 161.0 862.5 170.0 851.0 181.5 846.0 194.5 846.0 204.0 850.0 212.0 856.5 218.5 865.5 222.5 888.0 223.5 896.0 220.5 904.0 213.5 916.5 200.0 917.0 197.0 914.5 195.0 904.5 196.0 903.0 197.0 890.5 197.0 887.5 196.0 878.5 190.0 872.5 183.0 871.5 180.0 871.5 175.0 872.5 173.0 877.5 168.5 883.5 166.5 893.0 166.5 906.0 170.5 922.0 180.0 929.5 187.5 935.0 195.5 946.0 218.0 948.0 220.0 951.0 220.5 961.5 211.5 969.5 208.0 972.5 202.5 972.5 198.5 967.5 190.0 961.5 175.0 956.5 169.0 952.5 159.5 949.5 156.0 945.5 145.5 936.0 132.5 934.5 128.0 929.5 122.0 922.5 110.5 908.0 98.0 906.0 97.0ZM605.0 97.0 601.0 98.0 592.5 98.0 583.5 101.0 574.5 106.0 568.0 112.5 562.5 116.0 555.0 123.5 545.0 136.5 535.0 157.5 534.0 178.0 535.0 179.5 535.0 186.0 537.0 194.0 540.0 200.0 547.0 210.0 560.5 222.5 570.5 227.5 577.5 229.5 590.0 228.5 598.0 225.5 610.5 214.0 617.0 209.5 624.5 199.5 622.5 196.5 617.5 196.0 606.0 200.0 599.5 200.0 587.5 195.0 575.0 186.0 572.5 180.5 565.5 172.0 562.5 163.0 561.5 155.5 559.5 151.0 560.5 137.5 562.5 133.0 562.5 130.5 564.5 127.0 571.5 121.5 575.0 121.5 589.0 125.5 595.0 133.5 594.0 144.0 587.5 154.0 580.0 161.5 579.5 163.0 581.0 165.0 589.0 161.5 602.0 152.5 622.5 135.0 627.5 125.0 627.5 114.5 622.0 105.0 612.0 99.0 609.5 99.0ZM1059.0 99.0 1055.0 97.5 1051.5 98.0 1036.5 109.0 1030.0 116.5 1021.0 123.0 1018.5 120.5 1018.5 111.5 1014.5 100.5 1011.5 97.5 1006.5 96.5 1004.0 97.5 997.0 104.5 990.5 108.0 972.0 122.5 971.5 125.5 974.5 127.5 980.0 127.5 984.0 130.5 985.0 132.5 985.0 137.0 988.0 143.5 990.0 151.5 991.0 183.0 992.0 184.5 992.0 193.0 993.0 194.5 992.0 208.0 993.0 209.5 993.0 213.0 996.0 218.0 999.0 218.5 1013.0 209.5 1021.5 200.0 1020.5 151.5 1021.5 150.0 1021.5 145.5 1023.5 141.0 1023.5 137.5 1025.5 133.0 1029.0 129.5 1034.0 128.5 1038.5 131.5 1047.0 143.0 1049.0 143.0 1056.5 136.0 1062.0 132.5 1067.5 126.5 1070.5 117.0 1063.5 104.5ZM1302.5 117.0 1303.0 119.0 1306.0 122.0 1313.0 125.5 1317.5 129.5 1327.0 142.5 1332.0 157.0 1337.0 164.5 1347.0 190.5 1347.0 195.0 1352.0 203.5 1354.0 212.0 1359.0 220.0 1361.5 220.0 1364.5 217.0 1367.5 211.0 1370.5 199.5 1374.5 193.0 1376.5 184.5 1389.5 158.5 1394.0 152.5 1402.0 145.5 1406.0 145.5 1410.0 147.5 1414.0 151.5 1422.0 163.5 1435.0 187.5 1435.0 190.0 1441.0 200.5 1447.0 215.0 1451.0 219.0 1454.5 219.5 1458.5 216.0 1465.5 207.0 1467.5 203.0 1468.5 197.5 1480.5 178.0 1486.5 164.5 1494.5 153.5 1503.5 136.5 1506.5 133.0 1512.5 120.0 1512.5 111.5 1507.0 105.0 1487.0 96.5 1480.5 99.0 1466.0 111.5 1465.0 113.5 1465.5 119.5 1477.0 129.0 1482.0 135.5 1483.0 138.5 1483.0 145.0 1480.0 155.0 1471.0 171.0 1466.5 175.0 1463.5 173.0 1459.5 164.0 1457.5 156.5 1454.0 153.0 1446.5 142.0 1445.5 137.5 1441.5 129.5 1435.5 122.0 1434.0 118.0 1422.0 105.0 1418.0 103.0 1413.0 103.0 1407.0 108.5 1403.0 114.5 1396.0 130.0 1391.0 135.5 1383.0 153.0 1379.5 158.0 1375.5 161.0 1373.0 160.5 1370.5 158.0 1364.5 147.0 1364.5 144.5 1360.5 136.0 1358.5 128.5 1355.5 124.0 1351.5 114.5 1345.5 104.5 1339.0 98.0 1335.0 96.0 1331.5 96.0 1325.5 99.0 1310.0 111.0 1304.5 114.0ZM1580.0 93.0 1565.5 93.0 1561.5 94.0 1544.0 104.0 1527.0 121.5 1519.0 134.5 1519.0 138.5 1514.0 147.5 1514.0 171.0 1513.0 172.5 1513.0 176.0 1517.0 181.5 1517.0 183.0 1523.0 192.5 1524.0 196.0 1542.5 212.5 1554.5 218.5 1568.0 219.0 1575.0 217.5 1581.0 213.5 1602.5 190.5 1602.0 189.0 1599.0 187.0 1586.0 190.0 1577.5 190.0 1570.5 188.0 1560.5 183.0 1554.5 176.0 1550.5 168.5 1541.5 157.0 1539.5 151.0 1538.5 140.5 1537.5 139.0 1537.5 128.5 1542.0 120.5 1548.0 116.5 1552.0 116.5 1564.0 120.5 1567.0 123.5 1569.0 127.5 1568.0 139.0 1565.5 143.0 1557.5 150.0 1555.5 155.0 1558.0 157.5 1563.0 156.5 1582.5 141.5 1586.0 140.5 1591.0 133.5 1596.5 128.0 1600.0 117.0 1598.5 111.0 1598.5 105.5 1589.5 96.0 1586.0 94.0 1581.5 94.0ZM1274.0 93.0 1257.5 92.0 1251.0 95.0 1249.0 95.0 1236.0 102.5 1224.0 113.5 1216.5 122.5 1209.0 135.0 1203.0 152.5 1204.0 175.0 1208.0 190.0 1228.5 211.5 1242.5 219.5 1257.0 219.5 1266.5 215.5 1277.0 207.5 1283.5 201.0 1290.5 191.5 1290.0 189.0 1288.5 188.0 1282.0 190.0 1268.5 191.0 1257.5 187.0 1248.5 182.0 1244.0 178.0 1235.5 167.0 1232.5 161.0 1232.5 157.5 1228.5 150.0 1228.5 142.5 1226.5 138.0 1228.5 131.0 1228.5 126.5 1231.5 121.5 1237.5 117.0 1247.0 117.5 1254.0 120.5 1258.0 124.5 1260.0 131.5 1258.0 139.0 1245.0 156.0 1247.0 158.5 1258.5 153.0 1263.0 149.5 1270.5 142.0 1278.0 136.5 1288.5 125.0 1290.5 121.0 1290.5 108.5 1287.5 102.5 1282.0 97.0ZM811.0 42.0 799.5 42.0 794.0 44.0 782.5 44.0 759.5 53.0 741.5 65.0 724.0 83.5 719.0 90.5 717.0 98.0 710.0 112.5 710.0 117.0 707.0 126.5 707.0 144.0 712.0 164.5 712.0 169.0 717.0 177.0 719.0 183.5 730.0 199.0 742.5 210.5 756.0 219.0 763.5 222.5 779.0 223.5 780.5 224.5 797.0 222.5 816.0 210.5 830.0 197.0 830.0 195.0 827.5 193.0 810.5 195.0 809.0 194.0 803.5 194.0 788.0 189.0 785.0 189.0 776.5 184.0 769.5 182.0 762.5 176.5 755.5 169.0 749.5 159.0 745.5 147.0 745.5 143.5 740.5 131.0 740.5 124.5 738.0 114.0 739.0 106.0 738.5 100.5 741.5 87.5 749.0 75.5 753.5 71.0 761.5 65.5 764.5 64.5 777.0 64.5 790.0 68.5 804.0 78.5 807.0 77.5 819.0 67.5 828.0 58.5 829.0 55.0 823.0 48.0ZM144.5 47.5 125.0 42.0 118.5 42.0 114.0 44.0 103.5 43.0 99.0 45.0 91.5 46.0 70.5 55.0 60.5 61.0 57.0 64.5 48.5 70.0 36.0 83.5 32.0 91.5 28.0 104.5 28.0 119.0 29.0 121.0 39.5 131.5 51.5 138.5 56.0 138.5 60.5 140.5 70.0 142.5 78.5 146.5 87.0 147.5 92.5 150.5 99.0 151.5 109.0 156.5 119.5 165.5 123.0 170.5 126.0 177.5 126.0 187.0 125.0 190.5 120.0 199.0 110.0 206.0 102.0 208.0 90.5 208.0 79.5 205.0 73.0 200.0 57.0 180.5 53.5 182.0 31.5 197.0 27.0 201.5 23.0 208.0 23.0 210.5 27.0 218.0 40.0 227.5 51.5 231.5 78.0 232.5 87.5 229.5 91.0 229.5 109.0 222.5 125.0 213.5 140.0 200.5 152.5 187.0 160.5 176.0 162.5 172.0 165.5 154.5 162.5 146.5 158.5 140.5 153.0 135.0 146.0 130.0 139.0 127.0 132.5 126.0 127.0 123.0 118.0 120.0 113.5 120.0 88.5 112.0 80.5 108.0 69.5 100.5 66.5 96.0 65.5 92.0 65.5 83.5 68.5 74.5 73.0 67.5 77.5 64.5 84.0 63.5 88.5 61.5 99.0 62.5 105.0 64.5 110.0 68.0 114.0 73.0 123.5 80.5 127.5 80.5 151.0 65.5 153.5 62.5 153.5 58.0 152.5 56.0ZM1169.5 37.0 1158.5 42.0 1147.0 51.0 1135.5 57.0 1130.0 61.5 1129.0 64.0 1132.0 67.5 1136.5 66.5 1139.5 68.5 1142.0 72.5 1146.0 84.5 1146.0 98.0 1148.0 102.5 1148.0 110.0 1149.0 111.5 1148.0 114.5 1149.0 125.0 1148.0 127.5 1149.0 129.5 1149.0 142.0 1150.0 143.5 1150.0 156.0 1151.0 157.5 1150.0 166.0 1151.0 167.5 1151.0 187.0 1152.0 188.5 1152.0 200.0 1151.0 201.5 1152.0 208.0 1150.0 213.5 1148.0 227.0 1143.5 233.0 1143.0 236.5 1141.0 240.0 1130.0 252.5 1113.0 264.0 1098.5 267.0 1092.5 269.0 1090.0 271.0 1090.0 273.0 1093.5 276.5 1098.5 278.5 1107.0 279.5 1125.0 277.5 1145.0 270.5 1154.5 263.5 1159.0 261.5 1170.5 251.0 1178.5 241.0 1182.5 231.0 1183.5 205.5 1181.5 200.0 1181.5 167.5 1180.5 166.0 1180.5 154.5 1181.5 153.0 1181.5 149.5 1180.5 148.0 1179.5 133.0 1180.0 107.5 1178.5 101.0 1178.5 69.5 1177.5 68.0 1178.5 61.5 1176.5 55.0 1176.5 44.5 1175.5 41.0 1174.0 39.0ZM209.5 24.0 201.5 28.0 192.0 36.0 179.5 42.0 170.5 50.0 170.5 51.5 173.0 53.5 179.5 53.5 182.5 55.5 185.0 59.5 185.0 63.0 189.0 70.5 189.0 83.0 190.0 84.5 189.0 88.5 189.0 92.0 190.0 93.5 190.0 114.0 191.0 115.5 191.0 128.0 192.0 129.5 191.0 140.0 189.0 143.5 190.0 153.0 188.0 157.5 188.0 162.0 190.0 167.5 190.0 194.0 189.0 195.5 189.0 212.0 190.0 213.5 190.0 217.0 189.0 218.5 189.0 227.5 190.0 229.0 193.0 229.5 196.0 227.0 205.5 206.5 214.5 192.5 227.5 177.0 236.0 164.5 251.5 149.5 256.5 146.5 262.0 145.5 265.0 146.5 268.5 149.5 273.0 157.5 273.0 165.0 275.0 170.5 275.0 177.0 277.0 181.5 277.0 189.0 279.0 194.5 280.0 224.0 282.5 227.5 285.5 228.5 301.0 217.5 311.5 207.5 310.5 189.5 309.5 188.0 309.5 165.5 307.5 158.0 307.5 147.5 306.5 146.0 306.5 140.5 305.5 139.0 305.5 133.5 303.5 128.0 303.5 123.5 299.5 115.0 298.5 109.5 295.5 103.5 291.0 100.5 289.0 100.0 281.5 103.0 269.5 112.0 250.0 131.5 230.0 155.5 227.5 157.0 226.0 156.5 224.5 154.5 224.5 98.5 225.5 97.0 224.5 93.0 225.5 77.5 223.5 73.0 223.5 45.5 224.5 44.0 224.5 38.5 222.5 34.0 222.5 31.0 218.5 26.0 214.0 24.0ZM1628.5 21.0 1624.5 22.5 1609.5 34.0 1604.0 39.5 1599.5 42.0 1597.0 45.5 1600.5 48.5 1608.0 50.5 1611.0 53.5 1613.5 59.5 1613.0 67.0 1615.0 70.5 1616.0 92.0 1617.0 93.5 1617.0 100.0 1620.0 109.5 1620.0 118.0 1621.0 119.5 1621.0 141.0 1622.0 142.5 1623.0 161.0 1624.0 162.5 1624.0 170.0 1625.0 171.5 1624.0 191.0 1626.0 195.5 1626.0 208.5 1629.0 212.5 1632.0 212.5 1645.0 205.5 1648.0 202.5 1648.5 200.5 1655.5 194.0 1656.5 179.5 1653.5 172.0 1652.5 147.5 1650.5 143.0 1650.5 126.5 1649.0 124.0 1649.5 113.5 1647.0 108.0 1647.5 91.5 1645.5 85.0 1644.5 55.5 1643.5 54.0 1643.5 48.5 1641.5 42.0 1642.5 39.0 1641.5 30.5 1640.0 26.0 1635.5 21.5Z"/></symbol><symbol id="sLine" viewBox="23 26 1042 332"><path fill="currentColor" fill-rule="evenodd" d="M860.0 283.5 859.0 288.5 861.0 293.5 862.0 303.0 869.5 317.0 882.5 332.5 901.0 343.5 917.0 348.5 921.5 351.5 935.0 351.5 936.5 352.5 942.0 352.5 943.5 351.5 953.0 352.0 968.5 345.5 975.5 339.5 982.5 335.5 983.5 331.0 981.5 329.0 977.5 329.0 965.0 333.0 949.5 334.0 948.0 333.0 941.5 333.0 936.0 331.0 931.5 331.0 921.0 326.0 912.5 324.0 893.5 312.5 872.0 289.0 866.0 280.0 862.5 280.0ZM215.5 275.5 214.0 279.0 215.0 281.5 215.0 285.0 214.0 286.5 215.0 300.0 218.0 309.0 224.0 321.0 239.5 337.5 245.0 340.5 251.5 346.5 260.5 350.5 263.0 350.5 273.5 355.5 297.0 356.5 303.5 354.5 310.0 354.5 321.0 348.5 324.5 345.5 325.0 344.0 323.5 342.0 320.0 343.0 296.5 342.0 286.0 338.0 275.5 336.0 269.5 333.0 252.5 320.5 239.0 307.0 227.5 290.0 222.0 275.0 220.0 273.5 217.5 273.5ZM266.0 215.0 266.0 216.5 268.5 218.5 281.0 218.5 286.5 221.5 295.5 221.5 300.5 224.5 316.0 228.5 330.0 236.5 351.0 255.5 369.5 285.0 370.0 289.0 373.5 297.5 377.5 300.5 383.0 300.5 384.5 301.5 388.0 301.5 389.5 300.5 397.0 301.5 403.5 298.5 414.0 298.5 415.5 299.5 430.0 299.5 431.5 298.5 465.0 298.5 466.5 297.5 472.0 297.5 473.5 298.5 489.0 298.5 490.5 297.5 525.0 298.5 526.5 297.5 539.0 297.5 540.5 296.5 551.0 297.5 554.5 295.5 558.5 296.5 579.0 295.5 585.5 297.5 591.0 297.5 596.5 295.5 610.0 296.5 611.5 295.5 634.0 295.5 640.5 294.0 657.0 294.5 658.5 293.5 664.5 293.5 668.0 295.5 673.5 294.0 684.0 295.5 690.5 293.5 701.5 293.0 708.0 293.5 709.5 294.5 716.0 294.5 717.5 293.5 731.0 294.5 736.5 292.5 745.5 294.5 747.5 293.5 772.5 292.0 783.0 293.5 787.5 291.5 799.0 292.5 800.5 291.5 807.0 291.5 808.5 290.5 820.0 292.0 824.5 291.5 826.5 289.5 826.5 288.0 824.0 286.0 810.5 286.0 809.0 285.0 804.5 285.0 803.0 286.0 799.5 286.0 798.0 285.0 780.5 286.0 779.0 285.0 763.5 285.0 762.0 284.0 720.5 284.0 719.0 283.0 712.0 282.5 696.5 285.0 695.0 284.0 686.5 284.0 685.0 283.0 653.5 283.0 652.0 282.0 620.5 282.0 619.0 281.0 595.5 281.0 594.0 280.0 567.5 280.0 566.0 279.0 555.5 279.0 554.0 278.0 549.5 278.0 548.0 279.0 535.5 278.0 529.0 280.0 524.5 280.0 518.0 278.0 500.5 278.0 499.0 279.0 488.5 278.0 487.0 279.0 483.5 279.0 476.0 277.0 443.5 277.0 442.0 278.0 434.5 278.0 430.0 276.0 413.5 276.0 412.0 275.0 401.5 276.0 396.5 273.5 393.0 270.0 382.5 255.5 365.5 238.0 356.0 231.0 351.5 229.0 346.5 224.5 328.0 215.0 321.5 215.0 311.0 211.0 301.5 210.0 300.0 209.0 287.5 209.0 286.0 210.0 274.0 209.0ZM818.5 113.5 813.0 101.0 810.0 98.0 785.0 82.0 778.5 81.0 771.5 78.0 767.5 75.0 760.5 75.0 752.0 71.0 748.5 71.0 740.0 68.0 737.5 68.0 728.0 64.0 708.5 63.0 704.0 61.0 692.5 59.0 689.0 57.0 673.5 58.0 672.0 57.0 656.5 56.0 651.0 54.0 634.5 55.0 633.0 54.0 625.5 54.0 624.0 53.0 620.0 54.0 550.5 55.0 547.0 57.0 537.5 57.0 532.0 59.0 519.5 59.0 510.0 62.0 503.5 62.0 498.0 64.0 489.5 64.0 469.0 70.0 463.5 70.0 458.0 72.0 454.5 72.0 443.0 78.0 435.5 78.0 424.0 83.0 418.5 84.0 408.0 90.0 387.0 99.0 380.5 103.0 379.5 106.0 382.0 107.0 392.0 104.5 404.5 99.5 410.0 99.5 427.5 92.5 431.0 92.5 438.5 89.5 447.0 88.5 450.5 86.5 454.0 86.5 462.5 83.5 470.0 83.5 475.5 81.5 488.0 80.5 495.5 77.5 504.0 77.5 505.5 76.5 516.0 75.5 522.5 73.5 531.0 73.5 539.5 71.5 555.0 71.5 562.5 69.5 587.0 69.5 588.5 68.5 614.0 68.5 617.0 67.5 618.5 68.5 627.0 68.5 628.5 69.5 634.0 69.5 635.5 68.5 645.0 68.5 649.0 69.5 650.5 68.5 654.0 68.5 655.5 69.5 670.0 70.5 678.5 72.5 687.0 71.5 688.5 72.5 696.0 72.5 701.5 74.5 708.0 74.5 712.0 76.5 721.0 76.5 728.5 79.5 734.0 79.5 743.0 83.5 751.0 84.5 760.5 89.5 765.0 90.5 776.0 98.5 779.0 103.5 779.0 107.5 773.0 116.5 758.0 125.0 750.0 128.0 741.5 129.0 734.0 132.0 728.5 132.0 723.0 135.0 714.5 136.0 705.0 139.0 692.5 139.0 691.0 140.0 670.5 142.0 669.0 143.0 661.5 142.0 657.0 144.0 651.5 144.0 650.0 145.0 642.5 145.0 641.0 146.0 633.5 146.0 632.0 147.0 618.5 147.0 610.0 149.0 594.5 149.0 592.5 148.0 586.0 150.0 568.5 150.0 567.0 149.0 561.5 149.0 554.0 151.0 530.5 150.0 527.0 152.0 523.5 152.0 519.0 150.0 514.5 150.0 513.0 151.0 491.5 151.0 490.0 150.0 483.5 150.0 482.0 151.0 462.5 151.0 461.0 152.0 426.5 152.0 422.0 154.0 407.5 154.0 406.0 155.0 390.5 155.5 380.0 158.0 358.5 159.0 340.0 164.0 327.5 164.0 324.0 166.0 316.0 168.0 311.5 168.0 296.5 172.0 290.0 175.0 276.5 178.0 271.5 181.0 268.5 181.0 261.0 186.0 258.5 186.0 245.0 192.0 233.5 199.0 216.0 212.5 201.5 233.0 199.0 240.5 199.0 243.0 196.0 251.5 197.0 278.5 199.5 279.5 201.5 277.5 202.5 264.5 205.5 258.0 205.5 254.5 207.5 247.5 212.5 238.5 222.0 226.5 233.5 215.0 246.5 206.5 256.0 202.5 260.5 198.5 264.5 197.5 269.5 194.5 276.0 193.5 282.5 190.5 288.0 190.5 293.5 187.5 304.0 185.5 307.5 183.5 318.0 182.5 328.5 177.5 345.0 176.5 346.5 175.5 361.0 175.5 362.5 174.5 382.0 173.5 383.5 172.5 391.0 172.5 392.5 171.5 408.0 171.5 409.5 172.5 413.0 172.5 414.5 171.5 425.0 170.5 426.5 169.5 441.0 169.5 442.5 168.5 491.0 167.5 492.5 166.5 522.0 165.5 523.5 164.5 567.0 163.5 568.5 162.5 577.0 163.0 582.5 161.5 621.0 160.5 622.5 159.5 629.0 159.5 630.5 158.5 645.0 158.5 646.5 157.5 657.0 157.5 658.5 158.5 662.0 158.5 667.5 156.5 691.0 155.5 699.5 153.5 711.0 153.5 715.5 151.5 734.0 150.5 735.5 149.5 752.0 147.5 760.5 144.5 766.0 144.5 775.5 141.5 783.0 141.5 790.5 137.5 801.0 134.5 811.0 128.5 816.5 123.0 818.5 118.0ZM1062.5 198.5 1060.5 193.0 1060.5 188.5 1055.5 176.0 1055.5 172.5 1048.5 160.5 1047.5 154.0 1038.0 143.0 1035.5 138.5 1031.0 134.0 1027.5 133.0 1022.0 128.0 1010.0 121.0 1002.5 120.0 993.0 115.0 988.5 115.0 981.0 113.0 964.5 112.0 963.0 111.0 953.5 111.0 945.0 108.0 933.5 108.0 926.0 105.0 921.0 105.0 915.0 102.0 905.5 101.0 899.0 98.0 887.5 95.0 881.5 91.5 875.5 91.0 867.0 85.0 864.5 85.0 858.0 82.0 855.0 82.0 843.0 76.0 837.5 75.0 825.0 68.0 816.5 66.0 800.0 57.0 790.5 55.0 782.0 50.0 774.5 49.0 768.0 46.0 761.5 45.0 758.5 43.0 751.5 44.0 737.0 40.0 731.5 40.0 730.0 39.0 725.5 39.0 718.0 37.0 712.5 37.0 708.0 35.0 684.5 34.0 683.0 33.0 670.5 33.0 663.0 31.0 647.5 31.0 646.0 30.0 634.5 30.0 633.0 29.0 628.5 29.0 627.0 30.0 602.5 30.0 601.0 29.0 588.5 28.0 587.0 29.0 575.5 29.0 574.0 30.0 539.5 30.0 538.0 31.0 531.5 31.0 530.0 32.0 520.5 32.0 515.0 34.0 507.5 33.5 501.0 35.0 495.5 34.5 490.0 36.0 485.5 36.0 481.0 38.0 470.5 39.0 466.0 41.0 461.5 41.0 453.0 44.0 445.5 45.0 435.0 49.0 426.5 50.0 410.0 58.0 407.5 58.0 398.0 62.0 394.5 62.0 387.5 64.0 361.0 76.0 348.5 80.0 339.0 85.0 332.5 87.0 328.0 90.0 316.5 93.0 310.5 96.0 307.0 99.0 284.5 105.0 271.0 111.0 267.5 111.0 251.0 117.0 246.5 117.0 240.0 120.0 232.5 121.0 220.0 125.0 203.5 126.0 195.0 129.0 183.5 130.0 180.0 132.0 171.5 132.0 163.0 136.0 157.5 136.0 153.0 138.0 148.5 138.0 141.0 141.0 132.5 141.0 115.5 146.0 112.0 148.0 108.5 148.0 103.0 151.0 100.5 151.0 89.5 155.0 68.5 167.0 50.5 180.0 37.0 196.5 28.0 215.5 28.0 220.0 25.0 228.5 25.0 250.0 31.0 263.0 41.5 273.5 63.5 285.5 69.0 286.5 75.5 289.5 92.0 292.5 97.5 294.5 104.0 294.5 112.5 296.5 120.0 296.5 125.5 298.5 131.0 298.5 132.5 299.5 138.0 299.5 139.5 298.5 157.0 298.5 159.5 299.5 163.5 298.5 164.5 297.5 163.5 294.5 156.0 292.0 147.5 291.0 143.0 289.0 137.5 289.0 136.0 288.0 130.5 288.0 119.0 285.0 114.5 285.0 110.0 283.0 103.5 283.0 97.0 280.0 85.5 278.0 75.5 273.0 66.5 270.0 57.5 263.5 50.0 256.0 46.5 251.0 41.5 235.0 42.5 223.5 46.5 212.5 57.0 197.5 61.5 193.0 74.5 183.5 81.0 180.5 86.5 176.5 117.5 162.5 129.5 158.5 137.0 157.5 142.5 154.5 151.0 153.5 158.5 149.5 170.0 147.5 176.5 144.5 184.0 143.5 187.5 141.5 193.0 141.5 213.5 136.5 220.0 136.5 221.5 135.5 225.0 136.0 233.0 134.5 240.5 130.5 252.0 128.5 263.5 124.5 270.0 124.5 278.5 120.5 281.0 120.5 292.0 116.5 307.5 109.5 315.5 108.5 321.5 104.5 334.5 100.5 341.5 96.5 354.0 92.5 360.5 88.5 366.0 87.5 369.5 85.5 380.0 82.5 394.5 75.5 406.5 71.5 409.0 71.5 414.5 68.5 418.0 68.5 430.5 63.5 434.0 63.5 445.5 59.5 449.0 59.5 458.5 56.5 462.0 56.5 468.5 54.5 475.0 54.5 487.5 50.5 504.0 51.5 517.5 47.5 532.0 47.5 533.5 46.5 547.0 46.5 548.5 45.5 581.0 45.5 582.5 44.5 611.0 44.5 612.5 43.5 617.0 43.5 622.5 45.5 632.0 44.5 637.5 46.5 649.0 45.5 650.5 46.5 656.0 46.5 659.5 48.5 666.0 48.5 669.0 47.5 675.5 49.5 681.0 48.0 689.5 51.5 695.0 51.5 696.5 50.5 699.5 51.5 711.0 51.5 719.5 54.5 726.0 54.5 734.5 57.5 741.0 57.5 747.5 60.5 751.0 60.5 757.0 62.5 762.0 65.5 766.0 65.5 770.5 67.5 773.0 67.5 781.5 71.5 785.0 71.5 793.5 78.0 798.0 77.5 807.0 80.5 817.0 85.5 824.0 90.5 830.0 90.5 839.5 95.5 847.0 96.5 856.0 99.5 868.0 106.5 872.5 106.5 880.5 113.0 880.5 115.0 882.5 117.0 884.5 117.0 888.5 114.5 908.0 115.5 913.0 118.5 920.0 117.0 932.5 121.5 942.0 122.5 943.5 123.5 950.0 123.0 953.5 124.5 959.0 124.5 966.5 127.5 974.5 126.0 982.0 126.5 987.5 129.5 994.5 131.5 1002.0 136.5 1006.0 141.0 1010.0 143.0 1025.0 161.0 1026.0 166.5 1032.0 174.0 1032.0 179.0 1037.5 185.5 1036.5 190.0 1037.0 193.0 1042.0 202.0 1042.0 205.5 1040.0 209.5 1043.0 215.5 1043.0 228.0 1040.0 235.0 1040.5 239.0 1036.0 244.5 1035.0 247.5 1032.0 249.5 1028.0 254.5 1025.5 256.0 1022.0 255.5 1016.5 251.0 1015.5 248.5 1008.5 240.5 1001.0 234.0 980.5 221.0 962.0 213.0 943.0 208.0 937.5 208.0 936.0 207.0 918.5 205.0 917.0 204.0 906.5 205.0 903.5 208.0 907.0 211.5 913.0 211.5 917.5 213.5 933.0 214.5 939.0 216.5 947.0 221.5 954.0 222.5 961.5 228.5 970.0 232.5 976.5 238.5 981.0 245.5 985.5 249.0 986.5 252.5 993.0 259.5 994.0 263.0 999.5 271.0 1001.0 277.0 1006.5 281.5 1023.0 278.5 1038.0 271.0 1045.5 263.0 1053.5 252.0 1055.5 248.0 1056.5 239.5 1061.5 229.0 1061.5 218.5 1062.5 217.0 1061.5 205.5 1062.5 204.0Z"/></symbol></defs></svg>
+
+<div id="lock">
+  <svg class="emb" viewBox="0 0 24 24"><use href="#sEmb"/></svg>
+  <svg class="wm" role="img" aria-label="Shree Car Jewel"><use href="#sWord"/></svg>
+  <div class="tg">Owner desk · enter your PIN</div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark"><svg viewBox="0 0 24 24"><use href="#sEmb"/></svg></div>
+    <div><svg class="wm" role="img" aria-label="Shree Car Jewel"><use href="#sWord"/></svg><div class="tg">Owner desk</div></div>
+    <div class="sync" id="sync"><i></i><span>Demo</span></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+<nav class="tabs"><div class="in" id="tabs"></div></nav>
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ============ CONFIG ============ */
+const CONFIG = {
+  pin: '1234',                 // light lock for this phone; the Sheet itself is guarded by sharedKey
+  scriptUrl: '',               // Workshop Desk Apps Script web app URL. Empty = demo, saved on this phone only
+  sharedKey: '',
+  serviceMonths: 6,            // default gap between general services (owner can change in the app)
+  biz: 'Shree Car Jewel'
+};
+const WORK = ['General service','Denting & painting','Accident repair','AC service','Brakes & suspension','Battery & tyres','Wash & detailing','Other'];
+const FROM = ['Shop','Walk-in','Chat Lead','Other'];
+
+/* ============ HELPERS ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean = (s, n = 60) => String(s || '').replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+const cap = s => s.replace(/(^|\s)\S/g, c => c.toUpperCase());
+const plateFix = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 11);
+const plateShow = p => { const m = /^([A-Z]{2})(\d{1,2})([A-Z]{0,3})(\d{1,4})$/.exec(p); return m ? [m[1], m[2], m[3], m[4]].filter(Boolean).join(' ') : p; };
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const iso = d => { const x = new Date(d); return new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const today = () => iso(new Date());
+const addM = (s, m) => { const d = new Date(s + 'T00:00:00'); const day = d.getDate(); d.setMonth(d.getMonth() + m); if (d.getDate() < day) d.setDate(0); return iso(d); };
+const days = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = s => { if (!s) return ''; const d = new Date(s + 'T00:00:00'); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
+function openUrl(u){ const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+const ICO = {
+  send:'<path d="M3 13h11l-3-3M14 13l-3 3"/><path d="M14 7V5h5l2 4v6h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 18h6"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
+const WA = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>';
+
+/* ============ DATA ============ */
+const KEY = 'scj_desk_v1';
+let DB = store.get(KEY);
+const LIVE = !!CONFIG.scriptUrl;
+function sampleData(){
+  const t = today(), d = n => iso(new Date(Date.now() - n * 864e5));
+  const mk = (n, from, plate, model, name, phone, work, done, extra = {}) => Object.assign({ id: uid(), date: d(n), from, plate, model, name, phone, work, status: done == null ? 'At workshop' : 'Done', doneDate: done == null ? '' : d(done), km: '', note: '', remindedOn: '' }, extra);
+  return { settings: { months: CONFIG.serviceMonths }, sample: true, jobs: [
+    mk(0, 'Shop', 'MH47AB1234', 'Hyundai Creta', 'Rahul Shah', '9820012345', ['Denting & painting'], null),
+    mk(1, 'Shop', 'MH02CD5678', 'Maruti Baleno', 'Neha Joshi', '9819023456', ['General service','AC service'], null),
+    mk(3, 'Walk-in', 'MH04EF9012', 'Tata Nexon', 'Amit Patel', '9867034567', ['General service'], 2),
+    mk(9, 'Shop', 'MH47GH3456', 'Honda City', 'Kiran Mehta', '9833045678', ['Accident repair'], 4),
+    mk(16, 'Chat Lead', 'MH03JK7890', 'Kia Seltos', 'Sameer Khan', '9920056789', ['Wash & detailing'], 15),
+    mk(40, 'Shop', 'MH47LM2345', 'Mahindra XUV700', 'Pooja Desai', '9769067890', ['General service','Brakes & suspension'], 39),
+    mk(75, 'Shop', 'MH02NP6789', 'Toyota Innova', 'Vikram Rao', '9821078901', ['Battery & tyres'], 75),
+    mk(150, 'Walk-in', 'MH04QR1357', 'Maruti Swift', 'Sunita Iyer', '9892089012', ['General service'], 150),
+    mk(176, 'Shop', 'MH47ST2468', 'Hyundai i20', 'Deepak Jain', '9819090123', ['General service'], 175),
+    mk(190, 'Shop', 'MH02UV3579', 'Tata Punch', 'Meera Nair', '9833001234', ['General service','Denting & painting'], 188),
+    mk(205, 'Walk-in', 'MH04WX4680', 'Honda Amaze', 'Ravi Gupta', '9867012345', ['General service'], 204, { remindedOn: d(6) }),
+    mk(230, 'Shop', 'MH47YZ5791', 'MG Hector', 'Anjali Shetty', '9920023456', ['General service'], 229)
+  ]};
+}
+if (!DB || !Array.isArray(DB.jobs)) DB = LIVE ? { settings: { months: CONFIG.serviceMonths }, jobs: [] } : sampleData();
+const save = () => store.set(KEY, DB);
+function push(job){
+  save();
+  if (!LIVE) return;
+  try{ fetch(CONFIG.scriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ key: CONFIG.sharedKey, action: 'upsert', job: Object.assign({}, job, { work: job.work.join(', ') }) }) }); }catch(e){ toast('Saved on phone. Will sync when online.'); }
+}
+async function pull(){
+  if (!LIVE) return;
+  try{
+    const r = await fetch(CONFIG.scriptUrl + '?action=list&key=' + encodeURIComponent(CONFIG.sharedKey));
+    const j = await r.json();
+    if (Array.isArray(j.jobs)){ DB.jobs = j.jobs.map(x => Object.assign(x, { work: String(x.work || '').split(',').map(s => s.trim()).filter(Boolean) })); DB.sample = false; save(); render(); }
+    $('sync').classList.add('live'); $('sync').querySelector('span').textContent = 'Synced';
+  }catch(e){ $('sync').querySelector('span').textContent = 'Offline'; }
+}
+
+/* ============ SERVICE DUE (derived) ============ */
+function dueList(){
+  const months = +DB.settings.months || 6, last = {};
+  DB.jobs.filter(j => j.status === 'Done' && j.work.includes('General service') && j.doneDate).forEach(j => {
+    if (!last[j.plate] || j.doneDate > last[j.plate].doneDate) last[j.plate] = j;
+  });
+  const t = today();
+  return Object.values(last).map(j => {
+    const due = addM(j.doneDate, months), left = days(t, due);
+    const remindedRecently = j.remindedOn && days(j.remindedOn, t) < 20;
+    return { j, due, left, state: left < 0 ? 'late' : left <= 30 ? 'soon' : 'ok', remindedRecently };
+  }).sort((a, b) => a.left - b.left);
+}
+const dueCount = () => dueList().filter(x => x.state !== 'ok' && !x.remindedRecently).length;
+
+/* ============ VIEWS ============ */
+let VIEW = 'send', F = { q: '', st: 'All' }, DF = 'Due';
+function tabs(){
+  const n = dueCount();
+  $('tabs').innerHTML = [['send','Send car','send'],['log','Workshop','wrench'],['due','Service due','bell']].map(([k, t, i]) =>
+    `<button class="tab ${VIEW === k ? 'on' : ''}" data-v="${k}">${ico(i)}${t}${k === 'due' && n ? `<span class="dot">${n}</span>` : ''}</button>`).join('');
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => { VIEW = b.dataset.v; render(); window.scrollTo(0, 0); });
+}
+function render(){ tabs(); ({ send: viewSend, log: viewLog, due: viewDue })[VIEW](); }
+
+/* --- Send a car --- */
+let NEW = null;
+function viewSend(){
+  NEW = NEW || { plate: '', model: '', name: '', phone: '', work: [], from: 'Shop', date: today(), note: '' };
+  const mStart = today().slice(0, 7), fromShop = DB.jobs.filter(j => j.from === 'Shop' && j.date.slice(0, 7) === mStart).length;
+  $('app').innerHTML = `<h1>Send a car to the workshop</h1>
+    <p class="sub">${fromShop} car${fromShop === 1 ? '' : 's'} sent from the shop this month.</p>
+    <div class="card">
+      <label class="lbl" for="pl">Car number</label>
+      <input class="inp pl" id="pl" maxlength="13" placeholder="MH 47 AB 1234" autocomplete="off" value="${esc(plateShow(NEW.plate))}">
+      <div class="hint" id="hint"></div>
+      <div class="two">
+        <div><label class="lbl" for="md">Car model</label><input class="inp" id="md" maxlength="30" placeholder="e.g. Creta" value="${esc(NEW.model)}"></div>
+        <div><label class="lbl" for="dt">Date</label><input class="inp" id="dt" type="date" value="${esc(NEW.date)}"></div>
+      </div>
+      <label class="lbl" for="nm">Customer name</label><input class="inp" id="nm" maxlength="40" placeholder="e.g. Rahul Shah" value="${esc(NEW.name)}">
+      <label class="lbl" for="ph">Mobile <i>(for the service reminder)</i></label><input class="inp" id="ph" type="tel" inputmode="numeric" maxlength="10" placeholder="98200 12345" value="${esc(NEW.phone)}">
+      <span class="lbl">Work to be done</span>
+      <div class="chips sm" id="wk">${WORK.map(w => `<button class="chip ${NEW.work.includes(w) ? 'on' : ''}">${esc(w)}</button>`).join('')}</div>
+      <span class="lbl">Sent from</span>
+      <div class="chips sm" id="fr">${FROM.map(w => `<button class="chip ${NEW.from === w ? 'on' : ''}">${esc(w)}</button>`).join('')}</div>
+      <label class="lbl" for="nt">Note <i>(optional)</i></label><input class="inp" id="nt" maxlength="120" placeholder="e.g. rear bumper scratch, customer waiting" value="${esc(NEW.note)}">
+      <div class="err" id="err"></div>
+      <button class="btn go" id="save">Save · car sent to workshop</button>
+    </div>
+    ${DB.sample ? '<p class="sample">Sample cars are shown until the Google Sheet is connected.</p>' : ''}`;
+  const sync = () => { NEW.plate = plateFix($('pl').value); NEW.model = cap(clean($('md').value, 30)); NEW.name = cap(clean($('nm').value, 40)); NEW.phone = $('ph').value.replace(/\D/g, '').slice(-10); NEW.date = $('dt').value || today(); NEW.note = clean($('nt').value, 120); };
+  ['pl','md','nm','ph','dt','nt'].forEach(id => $(id).addEventListener('input', sync));
+  $('pl').addEventListener('input', () => {
+    const p = plateFix($('pl').value), prev = DB.jobs.filter(j => j.plate === p).sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (prev && p.length >= 8){
+      $('hint').textContent = `Returning car · last visit ${fmt(prev.date)} (${prev.work.join(', ')})`;
+      if (!$('md').value) $('md').value = prev.model; if (!$('nm').value) $('nm').value = prev.name; if (!$('ph').value) $('ph').value = prev.phone; sync();
+    } else $('hint').textContent = '';
+  });
+  $('pl').addEventListener('blur', () => { $('pl').value = plateShow(plateFix($('pl').value)); });
+  document.querySelectorAll('#wk .chip').forEach(b => b.onclick = () => { const w = b.textContent; NEW.work = NEW.work.includes(w) ? NEW.work.filter(x => x !== w) : [...NEW.work, w]; b.classList.toggle('on'); });
+  document.querySelectorAll('#fr .chip').forEach(b => b.onclick = () => { NEW.from = b.textContent; document.querySelectorAll('#fr .chip').forEach(x => x.classList.toggle('on', x === b)); });
+  $('save').onclick = () => {
+    sync();
+    if (NEW.plate.length < 6){ $('err').textContent = 'Please enter the car number.'; return; }
+    if (!NEW.work.length){ $('err').textContent = 'Pick at least one job.'; return; }
+    if (NEW.phone && !/^[6-9]\d{9}$/.test(NEW.phone)){ $('err').textContent = 'Mobile should be 10 digits.'; return; }
+    const job = Object.assign({ id: uid(), status: 'At workshop', doneDate: '', km: '', remindedOn: '' }, NEW);
+    DB.jobs.unshift(job); push(job); NEW = null;
+    toast(`${plateShow(job.plate)} logged · sent to workshop`); VIEW = 'log'; render(); window.scrollTo(0, 0);
+  };
+}
+
+/* --- Workshop log --- */
+function viewLog(){
+  const t = today(), m = t.slice(0, 7), J = DB.jobs;
+  const fromShopM = J.filter(j => j.from === 'Shop' && j.date.slice(0, 7) === m).length;
+  const atNow = J.filter(j => j.status === 'At workshop').length;
+  const allM = J.filter(j => j.date.slice(0, 7) === m).length;
+  const months = []; for (let i = 5; i >= 0; i--){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); months.push(iso(d).slice(0, 7)); }
+  const mc = months.map(k => ({ k, s: J.filter(j => j.date.slice(0, 7) === k && j.from === 'Shop').length, o: J.filter(j => j.date.slice(0, 7) === k && j.from !== 'Shop').length }));
+  const max = Math.max(1, ...mc.map(x => x.s + x.o));
+  const q = F.q.toLowerCase().replace(/\s/g, '');
+  const rows = J.filter(j => (F.st === 'All' || j.status === F.st || (F.st === 'From shop' && j.from === 'Shop')) &&
+    (!q || (j.plate + j.name + j.model + j.phone).toLowerCase().replace(/\s/g, '').includes(q))).sort((a, b) => b.date.localeCompare(a.date));
+  $('app').innerHTML = `<h1>Workshop register</h1><p class="sub">${MON[+m.slice(5) - 1]} ${m.slice(0, 4)} so far</p>
+    <div class="stats">
+      <div class="stat hi"><b>${fromShopM}</b><small>sent from shop this month</small></div>
+      <div class="stat"><b>${atNow}</b><small>at workshop now</small></div>
+      <div class="stat"><b>${allM}</b><small>all cars this month</small></div>
+    </div>
+    <div class="months"><h2>Last 6 months</h2>
+      ${mc.map(x => `<div class="mrow"><span>${MON[+x.k.slice(5) - 1]}</span><div class="bar"><i class="s" style="width:${x.s / max * 100}%"></i><i class="o" style="width:${x.o / max * 100}%"></i></div><b>${x.s + x.o}</b></div>`).join('')}
+      <div class="legend"><span>From shop</span><span>Walk-in &amp; others</span></div>
+    </div>
+    <div class="bar2"><input class="search" id="q" placeholder="Search car number or name" value="${esc(F.q)}" autocomplete="off"></div>
+    <div class="chips sm" style="margin-top:10px" id="fs">${['All','At workshop','Done','From shop'].map(s => `<button class="chip ${F.st === s ? 'on' : ''}">${s}</button>`).join('')}</div>
+    <div class="list">${rows.length ? rows.map(rowJob).join('') : '<div class="empty">No cars here yet.</div>'}</div>
+    ${DB.sample ? '<p class="sample">Sample cars are shown until the Google Sheet is connected.</p>' : ''}`;
+  $('q').oninput = e => { F.q = e.target.value; const p = e.target.selectionStart; viewLog(); $('q').focus(); $('q').setSelectionRange(p, p); };
+  document.querySelectorAll('#fs .chip').forEach(b => b.onclick = () => { F.st = b.textContent; viewLog(); });
+  document.querySelectorAll('[data-done]').forEach(b => b.onclick = () => doneSheet(b.dataset.done));
+  document.querySelectorAll('[data-call]').forEach(b => b.onclick = () => { const j = J.find(x => x.id === b.dataset.call);
+    openUrl(`https://wa.me/91${j.phone}?text=${encodeURIComponent(`Namaste ${j.name.split(' ')[0]} ji 🙏\nYour ${j.model || 'car'} (${plateShow(j.plate)}) is ${j.status === 'Done' ? 'ready at' : 'with'} the ${CONFIG.biz} workshop.`)}`); });
+}
+function rowJob(j){
+  return `<div class="row"><div class="rh"><span class="plate">${esc(plateShow(j.plate))}</span><span class="st ${j.status === 'Done' ? 'dn' : 'at'}">${j.status === 'Done' ? 'Done' : 'At workshop'}</span></div>
+    <div class="who" style="margin-top:8px"><b>${esc(j.model || 'Car')}</b>${j.name ? ' · ' + esc(j.name) : ''}</div>
+    <div class="work"><span class="src">${esc(j.from)}</span>${j.work.map(w => `<span>${esc(w)}</span>`).join('')}</div>
+    <div class="meta">Sent ${fmt(j.date)}${j.doneDate ? ' · done ' + fmt(j.doneDate) : ''}${j.km ? ' · ' + esc(j.km) + ' km' : ''}${j.note ? ' · ' + esc(j.note) : ''}</div>
+    <div class="acts">${j.status !== 'Done' ? `<button class="btn soft" data-done="${esc(j.id)}">Mark done</button>` : ''}${j.phone ? `<button class="btn soft" data-call="${esc(j.id)}">${WA}Customer</button>` : ''}</div></div>`;
+}
+function doneSheet(id){
+  const j = DB.jobs.find(x => x.id === id); if (!j) return;
+  const gs = j.work.includes('General service');
+  $('sheetIn').innerHTML = `<div class="grab"></div><h2>Work done on <span class="plate" style="font-size:15px">${esc(plateShow(j.plate))}</span></h2>
+    <p class="sub">${gs ? `This is a general service, so the next reminder will be set for ${DB.settings.months} months from this date.` : 'Logs the job as finished.'}</p>
+    <div class="two"><div><label class="lbl" for="dd">Done on</label><input class="inp" id="dd" type="date" value="${today()}"></div>
+    <div><label class="lbl" for="km">Odometer <i>(km)</i></label><input class="inp" id="km" inputmode="numeric" maxlength="7" placeholder="optional"></div></div>
+    <div class="stack" style="display:grid;gap:10px;margin-top:16px"><button class="btn go" id="ok">Save</button><button class="btn soft" id="cx">Cancel</button></div>`;
+  $('sheet').classList.add('open');
+  $('cx').onclick = closeSheet;
+  $('ok').onclick = () => { j.status = 'Done'; j.doneDate = $('dd').value || today(); j.km = $('km').value.replace(/\D/g, ''); push(j); closeSheet(); toast(gs ? `Done · reminder due ${fmt(addM(j.doneDate, DB.settings.months))}` : 'Marked done'); render(); };
+}
+function closeSheet(){ $('sheet').classList.remove('open'); }
+$('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
+
+/* --- Service due --- */
+function viewDue(){
+  const L = dueList(), late = L.filter(x => x.state === 'late').length, soon = L.filter(x => x.state === 'soon').length;
+  const shown = L.filter(x => DF === 'All' || (DF === 'Due' && x.state !== 'ok') || (DF === 'Reminded' && x.j.remindedOn));
+  $('app').innerHTML = `<h1>General service reminders</h1>
+    <p class="sub">Every car whose last general service is logged here. Due ${DB.settings.months} months after the last one.</p>
+    <div class="stats">
+      <div class="stat hi"><b style="color:#FFB4B4">${late}</b><small>overdue</small></div>
+      <div class="stat"><b>${soon}</b><small>due in 30 days</small></div>
+      <div class="stat"><b>${L.length}</b><small>cars tracked</small></div>
+    </div>
+    <div class="set">Service gap
+      <div class="chips sm" id="gap">${[3,4,6,12].map(n => `<button class="chip ${+DB.settings.months === n ? 'on' : ''}" data-n="${n}">${n} mo</button>`).join('')}</div></div>
+    <div class="chips sm" style="margin-top:12px" id="df">${['Due','All','Reminded'].map(s => `<button class="chip ${DF === s ? 'on' : ''}">${s}</button>`).join('')}</div>
+    <div class="list">${shown.length ? shown.map(rowDue).join('') : '<div class="empty">No services due. 👍</div>'}</div>
+    <button class="btn soft" id="old" style="margin-top:14px">+ Add an old service record</button>
+    <p class="sample">Old records let you bring in customers from your bill book, so their reminders start too.${DB.sample ? ' Sample cars are shown until the Google Sheet is connected.' : ''}</p>`;
+  document.querySelectorAll('#gap .chip').forEach(b => b.onclick = () => { DB.settings.months = +b.dataset.n; save(); render(); });
+  document.querySelectorAll('#df .chip').forEach(b => b.onclick = () => { DF = b.textContent; viewDue(); });
+  document.querySelectorAll('[data-rem]').forEach(b => b.onclick = () => remind(b.dataset.rem));
+  $('old').onclick = oldSheet;
+}
+function rowDue(x){
+  const j = x.j, ago = days(j.doneDate, today()), mo = Math.max(0, Math.round(ago / 30.4));
+  const lab = x.state === 'late' ? `Overdue ${-x.left} day${x.left === -1 ? '' : 's'}` : x.left === 0 ? 'Due today' : x.state === 'soon' ? `Due in ${x.left} days` : `Due ${fmt(x.due)}`;
+  return `<div class="row"><div class="rh"><span class="plate">${esc(plateShow(j.plate))}</span><span class="st ${x.state}">${lab}</span></div>
+    <div class="who" style="margin-top:8px"><b>${esc(j.name || 'Customer')}</b> · ${esc(j.model || 'Car')}</div>
+    <div class="meta">Last general service ${fmt(j.doneDate)} · ${mo ? mo + ' month' + (mo === 1 ? '' : 's') + ' ago' : 'this month'}${j.km ? ' · ' + esc(j.km) + ' km' : ''}${j.remindedOn ? ` · reminded ${fmt(j.remindedOn)}` : ''}</div>
+    ${j.phone ? `<div class="acts"><button class="btn ${x.remindedRecently ? 'soft' : 'wa'}" data-rem="${esc(j.id)}">${WA}${x.remindedRecently ? 'Remind again' : 'Send reminder'}</button></div>` : '<div class="meta">No mobile saved</div>'}</div>`;
+}
+function remind(id){
+  const j = DB.jobs.find(x => x.id === id); if (!j) return;
+  const msg = `Namaste ${j.name.split(' ')[0] || ''} ji 🙏\nYour ${j.model || 'car'} (${plateShow(j.plate)}) had its last general service at ${CONFIG.biz} on ${fmt(j.doneDate)}.\nIt's now due for the next service. Reply here and we'll book a day that suits you.\n— ${CONFIG.biz}`;
+  $('sheetIn').innerHTML = `<div class="grab"></div><h2>Reminder for ${esc(j.name || plateShow(j.plate))}</h2><p class="sub">Opens WhatsApp with this message. You can edit it before sending.</p>
+    <div class="msg">${esc(msg)}</div>
+    <div style="display:grid;gap:10px;margin-top:16px"><button class="btn wa" id="go">${WA}Open WhatsApp</button><button class="btn soft" id="cx">Cancel</button></div>`;
+  $('sheet').classList.add('open'); $('cx').onclick = closeSheet;
+  $('go').onclick = () => { openUrl(`https://wa.me/91${j.phone}?text=${encodeURIComponent(msg)}`); j.remindedOn = today(); push(j); closeSheet(); render(); };
+}
+function oldSheet(){
+  $('sheetIn').innerHTML = `<div class="grab"></div><h2>Add an old service record</h2><p class="sub">For a car serviced before you started using this desk.</p>
+    <label class="lbl" for="opl">Car number</label><input class="inp pl" id="opl" maxlength="13" placeholder="MH 47 AB 1234" autocomplete="off">
+    <div class="two"><div><label class="lbl" for="omd">Model</label><input class="inp" id="omd" maxlength="30" placeholder="e.g. Swift"></div>
+    <div><label class="lbl" for="odt">Last service</label><input class="inp" id="odt" type="date" value="${today()}"></div></div>
+    <label class="lbl" for="onm">Customer name</label><input class="inp" id="onm" maxlength="40">
+    <label class="lbl" for="oph">Mobile</label><input class="inp" id="oph" type="tel" inputmode="numeric" maxlength="10">
+    <div class="err" id="oerr"></div>
+    <div style="display:grid;gap:10px;margin-top:8px"><button class="btn go" id="ok">Add to reminders</button><button class="btn soft" id="cx">Cancel</button></div>`;
+  $('sheet').classList.add('open'); $('cx').onclick = closeSheet;
+  $('ok').onclick = () => {
+    const p = plateFix($('opl').value), ph = $('oph').value.replace(/\D/g, '').slice(-10);
+    if (p.length < 6){ $('oerr').textContent = 'Please enter the car number.'; return; }
+    if (ph && !/^[6-9]\d{9}$/.test(ph)){ $('oerr').textContent = 'Mobile should be 10 digits.'; return; }
+    const d = $('odt').value || today();
+    const job = { id: uid(), date: d, from: 'Old record', plate: p, model: cap(clean($('omd').value, 30)), name: cap(clean($('onm').value, 40)), phone: ph, work: ['General service'], status: 'Done', doneDate: d, km: '', note: '', remindedOn: '' };
+    DB.jobs.push(job); push(job); closeSheet(); toast(`Added · next service ${fmt(addM(d, DB.settings.months))}`); render();
+  };
+}
+
+/* ============ LOCK ============ */
+let pin = '';
+$('pad').innerHTML = ['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k => k ? `<button data-k="${k}" aria-label="${k === '⌫' ? 'Delete' : k}">${k}</button>` : '<span></span>').join('');
+const dots = () => $('dots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('f', i < pin.length));
+$('pad').onclick = e => {
+  const k = e.target.closest('button')?.dataset.k; if (!k) return;
+  pin = k === '⌫' ? pin.slice(0, -1) : (pin + k).slice(0, 4); dots();
+  if (pin.length === 4){
+    if (pin === CONFIG.pin){ try{ sessionStorage.setItem('scj_ok', '1'); }catch(err){} $('lock').remove(); }
+    else { $('dots').classList.add('bad'); setTimeout(() => { $('dots').classList.remove('bad'); pin = ''; dots(); }, 400); }
+  }
+};
+try{ if (sessionStorage.getItem('scj_ok')) $('lock').remove(); }catch(e){}
+if (!LIVE) document.querySelector('#lock .tg').textContent = 'Owner desk · demo PIN 1234';
+if (LIVE){ $('sync').querySelector('span').textContent = 'Syncing…'; }
+render(); pull();
+}
+</script>
+</body>
+</html>
